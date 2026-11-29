@@ -16,7 +16,16 @@ let P = store.get();               // { last, view, sel: {tid: setId}, t: { tid:
 P.t = P.t || {}; P.sel = P.sel || {}; P.open = P.open || {};
 let view = P.view === "rules" ? "rules" : "ex";
 const sp = (tid, sid) => { const t = (P.t[tid] = P.t[tid] || {}); return (t[sid] = t[sid] || { r: {}, best: 0, runs: 0 }) };
-const save = () => store.set(P);
+const save = () => { store.set(P); if (window.onProgressSave) window.onProgressSave() };
+
+// Accès pour la synchronisation (js/sync.js).
+window.progress = {
+  get: () => P,
+  replace(next) {
+    P = next; P.t = P.t || {}; P.sel = P.sel || {}; P.open = P.open || {};
+    store.set(P); route();
+  }
+};
 
 function setStats(tid, s) {
   const r = ((P.t[tid] || {})[s.id] || {}).r || {};
