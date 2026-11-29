@@ -41,3 +41,7 @@ Deploy rule changes with:
 ```bash
 firebase deploy --only firestore:rules
 ```
+
+### Sign-in helper files
+
+`__/auth/*` are Firebase's sign-in helper pages, copied from `https://grammaire-a1-a2.firebaseapp.com/__/auth/` (`handler` and `iframe` saved as `.html` so GitHub Pages serves them as pages). `__/firebase/init.json` holds the web config they read. With `authDomain: "fr.beanroti.com"`, sign-in never leaves the site, so browsers that block third-party storage (Safari, mobile) don't fail with "missing initial state". The Google OAuth client lists `https://fr.beanroti.com/__/auth/handler` as a redirect URI. Refresh the copies if the Firebase JS SDK gets a major upgrade.

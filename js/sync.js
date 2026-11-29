@@ -8,7 +8,7 @@ import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, onSnaps
 // La config web Firebase n'est pas secrète : les règles Firestore protègent les données.
 const app = initializeApp({
   apiKey: "AIzaSyBjSKM2qKQxgmzXusZNNhTGqIMe-Fu3sLM",
-  authDomain: "grammaire-a1-a2.firebaseapp.com",
+  authDomain: "fr.beanroti.com", // helpers in __/auth : same-origin sign-in (Safari, mobile)
   projectId: "grammaire-a1-a2",
   storageBucket: "grammaire-a1-a2.firebasestorage.app",
   messagingSenderId: "250418801314",
