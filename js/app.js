@@ -137,7 +137,10 @@ function renderRail(current) {
         <div class="grp-body"${open ? "" : " hidden"}>${ts.map(row).join("")}</div></section>`;
     }).join("");
   }
-  rail.innerHTML = searchBox + `<div id="railList">${list}</div>`;
+  const foot = view === "ex" && !query.trim() ? `<div class="rail-foot"><button class="danger-link" id="resetAll">Effacer toute la progression</button></div>` : "";
+  rail.innerHTML = searchBox + `<div id="railList">${list}</div>` + foot;
+  const ra = document.getElementById("resetAll");
+  if (ra) ra.onclick = clearAll;
   rail.querySelectorAll(".topic").forEach(b => b.onclick = () => go(b.dataset.id));
   rail.querySelectorAll(".grp-head").forEach(b => b.onclick = () => {
     const open = b.getAttribute("aria-expanded") !== "true";
@@ -242,7 +245,8 @@ function openTopic(id) {
     <details class="rule" ${s.done ? "" : "open"}><summary>Rappel de la règle</summary><div class="rule-body">${ruleHTML(cur)}
       <a class="ghost" href="#r-${cur.id}" style="align-self:flex-start">Lire la fiche complète</a></div></details>
     ${cur.sets.length > 1 ? `<div class="sets" id="sets" role="list"></div>` : ""}
-    <section class="drill" id="drill" aria-live="polite"></section>`;
+    <section class="drill" id="drill" aria-live="polite"></section>
+    <div class="chap-foot" id="chapFoot"></div>`;
   document.getElementById("back").onclick = () => { location.hash = "" };
   selectSet(pick.id);
   renderRail(cur.id);
@@ -266,6 +270,7 @@ function selectSet(sid) {
   curSet = cur.sets.find(s => s.id === sid) || cur.sets[0];
   P.sel[cur.id] = curSet.id; save();
   renderSets();
+  renderClearBar();
   startRun(pickOrder(curSet));
 }
 function pickOrder(s) {
@@ -444,12 +449,44 @@ document.addEventListener("keydown", e => {
   if (b) { e.preventDefault(); b.click() }
 });
 
-const resetAll = document.getElementById("resetAll");
-resetAll.onclick = () => {
-  if (!resetAll.dataset.armed) { resetAll.dataset.armed = "1"; resetAll.textContent = "Confirmer : tout effacer"; return }
-  P = { t: {}, sel: {}, view }; save(); delete resetAll.dataset.armed; resetAll.textContent = "Effacer toute la progression";
+// ---------- effacer la progression ----------
+const dlg = document.getElementById("confirmDlg");
+function confirmClear(title, body, okLabel) {
+  document.getElementById("cfTitle").textContent = title;
+  document.getElementById("cfBody").textContent = body;
+  document.getElementById("cfOk").textContent = okLabel;
+  dlg.returnValue = "";
+  dlg.showModal();
+  document.getElementById("cfCancel").focus();
+  return new Promise(res => dlg.addEventListener("close", () => res(dlg.returnValue === "ok"), { once: true }));
+}
+function renderClearBar() {
+  const el = document.getElementById("chapFoot");
+  if (!el) return;
+  const many = cur.sets.length > 1;
+  el.innerHTML = `${many ? `<button class="danger-link" id="clearSet">Effacer cette série</button>` : ""}<button class="danger-link" id="clearChap">Effacer ce chapitre</button>`;
+  const cs = document.getElementById("clearSet");
+  if (cs) cs.onclick = async () => {
+    const x = setStats(cur.id, curSet);
+    if (!await confirmClear(`Effacer la série « ${curSet.title} » ?`, `${x.done === 1 ? "Ta réponse enregistrée" : `Tes ${x.done} réponses enregistrées`} pour cette série (${x.ok}/${x.n} réussies) ${x.done === 1 ? "sera supprimée" : "seront supprimées"}. Les autres séries ne changent pas. Impossible d'annuler.`, "Effacer la série")) return;
+    if (P.t[cur.id]) delete P.t[cur.id][curSet.id];
+    save(); track("clear_progress", { scope: "set", topic: cur.id, set: curSet.id });
+    selectSet(curSet.id); renderRail(cur.id);
+  };
+  document.getElementById("clearChap").onclick = async () => {
+    const x = topicStats(cur);
+    if (!await confirmClear(`Effacer le chapitre « ${cur.title} » ?`, `Toute ta progression dans ce chapitre (${x.ok}/${x.n} exercices réussis${many ? `, ${cur.sets.length} séries` : ""}) sera supprimée. Les autres chapitres ne changent pas. Impossible d'annuler.`, "Effacer le chapitre")) return;
+    delete P.t[cur.id]; delete P.sel[cur.id];
+    save(); track("clear_progress", { scope: "topic", topic: cur.id });
+    openTopic(cur.id);
+  };
+}
+async function clearAll() {
+  const all = TOPICS.map(topicStats), ok = all.reduce((n, x) => n + x.ok, 0);
+  if (!await confirmClear("Effacer toute la progression ?", `Tous les chapitres repartent de zéro (${ok} exercices réussis jusqu'ici). Si tu es connecté, ton compte est aussi remis à zéro. Impossible d'annuler.`, "Tout effacer")) return;
+  P = { t: {}, sel: {}, open: P.open, view }; save(); track("clear_progress", { scope: "all" });
   route();
-};
+}
 
 // ---------- mode ----------
 function setView(v) {
