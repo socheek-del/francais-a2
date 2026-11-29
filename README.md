@@ -1,6 +1,6 @@
 # Grammaire A1–A2
 
-French grammar practice for levels A1 and A2: a rulebook for every topic and 1,079 exercises, with progress saved in the browser (`localStorage`) and, after Google sign-in, in Firebase so it follows you across devices.
+French grammar practice for levels A1 and A2: a rulebook for every topic and 1,158 exercises, with progress saved in the browser (`localStorage`) and, after Google sign-in, in Firebase so it follows you across devices.
 
 Open `index.html` in a browser, or serve the folder:
 
@@ -17,7 +17,7 @@ python3 -m http.server 8765
 | `js/verbs.js` | Irregular, regular and pronominal verbs with example sentences |
 | `js/book.js` | The full rulebook, one page per chapter |
 | `js/basics.js` | A1–A2 fundamentals (23 chapters: present tense, articles, pronouns, futur, impératif, conditionnel, subjonctif, questions…) |
-| `js/sets.js` | Extra exercise sets (passé composé, imparfait, y/en, negation in 6 sets, relatives, possessives, demonstratives) |
+| `js/sets.js` | Extra exercise sets (passé composé, imparfait, y/en, negation in 6 sets, passive voice in 6 sets, relatives, possessives, demonstratives) |
 | `js/app.js` | The app: exercises, rulebook, search, progress |
 | `js/sync.js` | Google sign-in and progress sync with Firestore (Firebase project `grammaire-a1-a2`) |
 | `firestore.rules` | Each user can read and write only `users/{uid}` and below |

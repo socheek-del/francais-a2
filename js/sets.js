@@ -254,6 +254,98 @@ const NEG_SUJ = [
   Tr("Écris avec ne … que : Elle boit seulement de l'eau.", ["Elle ne boit que de l'eau."], "ne … que ; l'article reste."),
   M("À l'oral on dit « J'sais pas ». À l'écrit :", "Je ne sais pas.", ["Je sais pas.", "J'sais pas."], "À l'écrit, garde toujours le ne.")
 ];
+// ---------- La forme passive ----------
+const PASS_TEMPS = [
+  F("Le courrier ___ distribué chaque matin. (présent)", "est", "Présent : est + participe."),
+  F("Nous ___ invités au mariage. (présent)", "sommes", "Présent : sommes + participe."),
+  F("La maison ___ vendue l'année dernière. (passé composé)", ["a été"], "Passé composé : a été + participe."),
+  F("Les invités ___ accueillis par le directeur. (passé composé)", ["ont été"], "Passé composé : ont été + participe."),
+  F("Le film ___ tourné en 2010. (passé composé)", ["a été"], "Passé composé : a été + participe."),
+  F("Autrefois, les lettres ___ écrites à la main. (imparfait)", "étaient", "Imparfait : étaient + participe."),
+  F("Cette chanson ___ chantée par tout le monde. (imparfait)", "était", "Imparfait : était + participe."),
+  F("Les résultats ___ publiés demain. (futur simple)", "seront", "Futur : seront + participe."),
+  F("Les fenêtres ___ nettoyées demain. (futur simple)", "seront", "Futur : seront + participe."),
+  F("Le pont ___ construit l'an prochain. (futur proche)", ["va être"], "Futur proche : va être + participe."),
+  F("Le projet ___ terminé avant mon arrivée. (plus-que-parfait)", ["avait été"], "Plus-que-parfait : avait été + participe."),
+  M("« La lettre a été envoyée. » Quel temps ?", "passé composé", ["présent", "imparfait"], "a été + participe = passé composé du passif."),
+  M("« Les murs seront peints. » Quel temps ?", "futur simple", ["futur proche", "présent"], "seront + participe = futur simple."),
+  M("« Le gâteau était préparé par ma mère. » Quel temps ?", "imparfait", ["passé composé", "plus-que-parfait"], "était + participe = imparfait."),
+  M("« La route va être réparée. » Quel temps ?", "futur proche", ["futur simple", "présent"], "va être + participe = futur proche."),
+  M("« Le voleur est arrêté par la police. » Quel temps ?", "présent", ["passé composé", "imparfait"], "arrêter prend avoir au passé composé : est arrêté = passif au présent.")
+];
+const PASS_ACCORD = [
+  F("La voiture a été ___ (réparer) hier.", "réparée", "voiture : féminin singulier → -ée."),
+  F("Les gâteaux sont ___ (faire) par le chef.", "faits", "gâteaux : masculin pluriel → -s."),
+  F("Ces photos ont été ___ (prendre) au Japon.", "prises", "photos : féminin pluriel → prises."),
+  F("La décision sera ___ (prendre) demain.", "prise", "décision : féminin → prise."),
+  F("Les enfants ont été ___ (punir).", "punis", "enfants : masculin pluriel → punis."),
+  F("Les lettres étaient ___ (écrire) à la main.", "écrites", "lettres : féminin pluriel → écrites."),
+  F("La boîte a été ___ (ouvrir) par erreur.", "ouverte", "boîte : féminin → ouverte."),
+  F("Le musée est ___ (fermer) le lundi.", "fermé", "musée : masculin singulier."),
+  F("Les maisons seront ___ (vendre) l'an prochain.", "vendues", "maisons : féminin pluriel → vendues."),
+  F("Les règles ont été ___ (comprendre) par tous.", "comprises", "règles : féminin pluriel → comprises."),
+  F("Elle a été ___ (élire) présidente.", "élue", "elle : féminin → élue."),
+  F("Marie et Julie ont été ___ (surprendre) par la nouvelle.", "surprises", "Deux femmes : féminin pluriel → surprises."),
+  M("Les chansons ___ par Édith Piaf.", "ont été chantées", ["ont été chanté", "a été chantées"], "chansons : féminin pluriel ; être au pluriel aussi."),
+  M("Le gâteau ___ par les enfants.", "a été mangé", ["ont été mangé", "a été mangés"], "Le sujet est le gâteau (singulier), pas les enfants."),
+  M("Les voitures ___ dans ce garage.", "sont réparées", ["sont réparés", "est réparées"], "voitures : féminin pluriel."),
+  M("Les lettres ont ___ envoyées.", "été", ["étées", "étés"], "été ne s'accorde jamais. Seul le participe du verbe s'accorde.")
+];
+const PASS_TR = [
+  Tr("Mets au passif : Le chat mange la souris.", ["La souris est mangée par le chat."], "Présent : est + participe accordé."),
+  Tr("Mets au passif : Les étudiants ont fini le projet.", ["Le projet a été fini par les étudiants."], "Passé composé : a été + participe."),
+  Tr("Mets au passif : Marie écrira la lettre.", ["La lettre sera écrite par Marie."], "Futur : sera + participe."),
+  Tr("Mets au passif : Le facteur apportait le courrier.", ["Le courrier était apporté par le facteur."], "Imparfait : était + participe."),
+  Tr("Mets au passif : La police va arrêter le voleur.", ["Le voleur va être arrêté par la police."], "Futur proche : va être + participe."),
+  Tr("Mets au passif : Picasso a peint ce tableau.", ["Ce tableau a été peint par Picasso."], "Passé composé : a été peint."),
+  Tr("Mets au passif : Les enfants décorent le sapin.", ["Le sapin est décoré par les enfants."], "Le COD (le sapin) devient sujet."),
+  Tr("Mets au passif : Le directeur a invité les employés.", ["Les employés ont été invités par le directeur."], "Sujet pluriel : ont été invités."),
+  Tr("Mets au passif : Un architecte célèbre construira ces maisons.", ["Ces maisons seront construites par un architecte célèbre."], "maisons : seront construites."),
+  Tr("Mets au passif : Le professeur corrige les copies.", ["Les copies sont corrigées par le professeur."], "copies : féminin pluriel."),
+  Tr("Mets au passif : La tempête a détruit le village.", ["Le village a été détruit par la tempête."], "Passé composé : a été détruit."),
+  Tr("Mets au passif : Mon frère lavait la voiture.", ["La voiture était lavée par mon frère."], "Imparfait : était lavée."),
+  O(["La", "lettre", "a", "été", "envoyée", "par", "Paul", "."], "sujet + a été + participe + par + agent."),
+  O(["Ces", "livres", "seront", "traduits", "en", "anglais", "."], "Futur passif, sans agent."),
+  O(["Le", "dîner", "va", "être", "servi", "à", "20", "heures", "."], "Futur proche passif : va être + participe.")
+];
+const PASS_ACTIF = [
+  Tr("Mets à l'actif : Le repas est préparé par Luc.", ["Luc prépare le repas."], "L'agent (Luc) devient sujet ; garde le temps (présent)."),
+  Tr("Mets à l'actif : La fenêtre a été cassée par les enfants.", ["Les enfants ont cassé la fenêtre."], "a été cassée → ont cassé."),
+  Tr("Mets à l'actif : Les invitations seront envoyées par Sophie.", ["Sophie enverra les invitations."], "seront envoyées → enverra."),
+  Tr("Mets à l'actif : Le match était regardé par des millions de personnes.", ["Des millions de personnes regardaient le match."], "était regardé → regardaient."),
+  Tr("Mets à l'actif avec on : Ma voiture a été volée.", ["On a volé ma voiture."], "Pas d'agent → on."),
+  Tr("Mets à l'actif avec on : Le français est parlé au Québec.", ["On parle français au Québec.", "On parle le français au Québec."], "Pas d'agent → on."),
+  Tr("Mets à l'actif avec on : Les résultats seront annoncés demain.", ["On annoncera les résultats demain."], "seront annoncés → annoncera."),
+  Tr("Mets à l'actif avec on : La réunion va être annulée.", ["On va annuler la réunion."], "va être annulée → va annuler."),
+  M("« On a réparé l'ascenseur. » Au passif :", "L'ascenseur a été réparé.", ["L'ascenseur est réparé par on.", "L'ascenseur a réparé."], "on disparaît : pas d'agent."),
+  M("Quelle phrase est correcte ?", "On m'a volé mon portefeuille.", ["J'ai été volé mon portefeuille.", "Mon portefeuille a été volé à moi."], "Avec un COI (à moi), on préfère on.")
+];
+const PASS_PARDE = [
+  M("Il est aimé ___ tous ses élèves.", "de", ["par", "pour"], "Sentiment → de."),
+  M("La lettre a été écrite ___ Marie.", "par", ["de", "pour"], "Action concrète → par."),
+  M("La table est couverte ___ livres.", "de", ["par", "des"], "Description, état → de, sans article."),
+  M("Le jardin est entouré ___ arbres.", "d'", ["par", "des"], "Description → d' devant une voyelle."),
+  M("Le voleur a été arrêté ___ la police.", "par", ["de", "à"], "Action concrète → par."),
+  M("Cette actrice est connue ___ tout le monde.", "de", ["par", "à"], "connu de : état."),
+  M("La ville a été détruite ___ un tremblement de terre.", "par", ["d'", "de"], "Action → par."),
+  M("Le sol était couvert ___ neige.", "de", ["par", "du"], "couvert de, sans article."),
+  M("Le livre a été traduit ___ un étudiant.", "par", ["d'", "de"], "Action → par."),
+  M("La maison est décorée ___ fleurs.", "de", ["par", "des"], "Description → de."),
+  F("Il est craint ___ tous ses employés.", "de", "Sentiment (craindre) → de."),
+  F("La décision a été prise ___ le directeur.", "par", "Action → par.")
+];
+const PASS_RECO = [
+  M("« Elle est partie. » C'est…", "un passé composé avec être", ["un passif", "un présent"], "partir prend être au passé composé ; ce n'est pas un passif."),
+  M("« Elle est invitée. » C'est…", "un passif au présent", ["un passé composé", "un imparfait"], "inviter prend avoir ; être + participe = passif."),
+  M("« Ils sont arrivés. » C'est…", "un passé composé avec être", ["un passif", "un futur"], "arriver prend être au passé composé."),
+  M("« Ils sont attendus. » C'est…", "un passif au présent", ["un passé composé", "un passif au passé"], "attendre prend avoir ; sont attendus = passif présent."),
+  M("« La porte a été fermée. » C'est…", "un passif au passé composé", ["un passé composé actif", "un plus-que-parfait"], "a été + participe = passif au passé composé."),
+  M("Quelle phrase ne peut pas être au passif ?", "Je parle à Marie.", ["Je regarde Marie.", "J'invite Marie."], "parler à : pas de COD, donc pas de passif."),
+  M("Quelle phrase ne peut pas être au passif ?", "Il va à Paris.", ["Il visite Paris.", "Il aime Paris."], "aller n'a pas de COD."),
+  M("Quelle phrase peut être au passif ?", "Le chien mord le facteur.", ["Le chien dort.", "Le chien court dans le parc."], "Il faut un COD : le facteur."),
+  M("« Le gâteau a été mangé. » Qui l'a mangé ?", "On ne sait pas.", ["Le gâteau.", "Personne."], "Sans par, l'agent n'est pas dit."),
+  F("Le magasin ___ fermé dimanche dernier. (passif, passé composé)", ["a été"], "Passé composé du passif : a été + participe.")
+];
 const REL_TR = [
   Tr("Relie avec qui ou que : J'ai un ami. Il parle chinois.", ["J'ai un ami qui parle chinois."], "Il (sujet) → qui."),
   Tr("Relie avec qui ou que : Voici le livre. Je lis ce livre.", ["Voici le livre que je lis."], "ce livre (COD) → que."),
@@ -281,5 +373,11 @@ const EXTRA_SETS = {
          { id: "negplace", title: "La place des mots", desc: "Pronoms, passé composé, infinitif, impératif.", items: NEG_PLACE },
          { id: "negrep", title: "Répondre à la négative", desc: "quelqu'un → personne, déjà → pas encore, encore → plus…", items: NEG_REP },
          { id: "negtr", title: "Transformer à la négative", desc: "Écris toute la phrase à la forme négative.", items: NEG_TR },
-         { id: "negsuj", title: "Sujet, combinaisons, si", desc: "Personne n'est venu. Je ne dis plus rien. Si / non plus / ne … que.", items: NEG_SUJ }]
+         { id: "negsuj", title: "Sujet, combinaisons, si", desc: "Personne n'est venu. Je ne dis plus rien. Si / non plus / ne … que.", items: NEG_SUJ }],
+  "18": [{ id: "passtemps", title: "Le temps de être", desc: "est, a été, était, sera, va être : le temps vient de être.", items: PASS_TEMPS },
+         { id: "passaccord", title: "Accord du participe", desc: "Le participe s'accorde avec le sujet ; été ne change jamais.", items: PASS_ACCORD },
+         { id: "passtr", title: "Actif → passif", desc: "Écris toute la phrase au passif, à tous les temps.", items: PASS_TR },
+         { id: "passactif", title: "Passif → actif, et on", desc: "Remets à l'actif ; sans agent, utilise on.", items: PASS_ACTIF },
+         { id: "passparde", title: "par ou de ?", desc: "par pour une action, de pour un sentiment ou une description.", items: PASS_PARDE },
+         { id: "passreco", title: "Passif ou pas ?", desc: "Elle est partie ≠ elle est invitée. Quels verbes peuvent être au passif ?", items: PASS_RECO }]
 };
