@@ -1,3 +1,11 @@
+// ---------- analytics ----------
+// js/sync.js branche window.analyticsEvent ; avant ça, les événements attendent dans une file.
+window.analyticsQueue = window.analyticsQueue || [];
+const track = (name, params) => window.analyticsEvent ? window.analyticsEvent(name, params) : window.analyticsQueue.push([name, params]);
+const trackError = (message, source) => track("app_error", { message: String(message).slice(0, 100), source: String(source || "").slice(0, 100) });
+window.addEventListener("error", e => trackError(e.message, `${(e.filename || "").split("/").pop()}:${e.lineno}:${e.colno}`));
+window.addEventListener("unhandledrejection", e => trackError((e.reason && (e.reason.message || e.reason)) || "unhandled rejection", "promise"));
+
 // ---------- séries ----------
 TOPICS.forEach(t => {
   const base = t.items && t.items.length ? [{ id: "base", title: EXTRA_SETS[t.id] ? "L'essentiel" : "Exercices", desc: "Les points clés du chapitre.", items: t.items }] : [];
@@ -200,6 +208,7 @@ function pager(t, prefix) {
 function openRules(id) {
   cur = byId(id) || TOPICS[0];
   P.last = cur.id; save();
+  track("view_rules", { topic: cur.id });
   document.body.classList.add("in-topic");
   const book = BOOK[cur.id] || [];
   const heads = book.map((b, k) => b.h ? { k, h: b.h } : null).filter(Boolean);
@@ -224,6 +233,7 @@ function openRules(id) {
 function openTopic(id) {
   cur = byId(id) || TOPICS[0];
   P.last = cur.id; save();
+  track("view_topic", { topic: cur.id });
   document.body.classList.add("in-topic");
   const s = topicStats(cur);
   const pick = cur.sets.find(x => x.id === P.sel[cur.id]) || cur.sets.find(x => setStats(cur.id, x).state < 2) || cur.sets[0];
@@ -265,7 +275,7 @@ function pickOrder(s) {
   const rank = i => r[i] === undefined ? 0 : r[i] === 0 ? 1 : 2;
   return shuffle(idx).sort((a, b) => rank(a) - rank(b)).slice(0, RUN_MAX);
 }
-function startRun(order) { run = { order, pos: 0, results: [], opts: null }; renderQ() }
+function startRun(order) { run = { order, pos: 0, results: [], opts: null }; track("run_start", { topic: cur.id, set: curSet.id }); renderQ() }
 
 function renderQ() {
   const d = document.getElementById("drill");
@@ -394,6 +404,7 @@ function renderSummary() {
   const t = sp(cur.id, curSet.id);
   t.runs++; t.best = Math.max(t.best, ok);
   save();
+  track("run_complete", { topic: cur.id, set: curSet.id, score: ok, total: n });
   const missed = run.results.filter(r => !r.ok);
   const s = setStats(cur.id, curSet);
   const si = cur.sets.indexOf(curSet), nextSet = cur.sets[si + 1];

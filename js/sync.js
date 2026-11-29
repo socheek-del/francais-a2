@@ -2,6 +2,7 @@
 // Sans connexion, l'app marche comme avant avec localStorage seulement.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
+import { getAnalytics, logEvent, setUserId, isSupported } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-analytics.js";
 import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 // La config web Firebase n'est pas secrète : les règles Firestore protègent les données.
@@ -11,8 +12,18 @@ const app = initializeApp({
   projectId: "grammaire-a1-a2",
   storageBucket: "grammaire-a1-a2.firebasestorage.app",
   messagingSenderId: "250418801314",
-  appId: "1:250418801314:web:62fb4d1621ec652e8205fb"
+  appId: "1:250418801314:web:62fb4d1621ec652e8205fb",
+  measurementId: "G-Q9WLDZE5HD"
 });
+
+// Analytics : pages vues, séries commencées et terminées, erreurs JavaScript (app_error).
+let analytics = null;
+isSupported().then(ok => {
+  if (!ok) return;
+  analytics = getAnalytics(app);
+  window.analyticsEvent = (name, params) => logEvent(analytics, name, params);
+  (window.analyticsQueue || []).splice(0).forEach(([n, p]) => logEvent(analytics, n, p));
+}).catch(() => {});
 const auth = getAuth(app);
 const db = initializeFirestore(app, { localCache: persistentLocalCache() });
 
@@ -75,7 +86,7 @@ async function push() {
     await setDoc(ref, { progress: clean(window.progress.get()), device: DEVICE, updatedAt: serverTimestamp() });
     lastSync = new Date();
     show(navigator.onLine ? "saved" : "offline");
-  } catch (e) { console.error(e); show("error") }
+  } catch (e) { console.error(e); show("error"); window.analyticsEvent && window.analyticsEvent("app_error", { message: String(e.code || e.message).slice(0, 100), source: "sync" }) }
 }
 window.onProgressSave = () => { if (!ref) return; clearTimeout(timer); timer = setTimeout(push, 800) };
 
@@ -83,6 +94,7 @@ onAuthStateChanged(auth, async u => {
   user = u;
   if (unsub) { unsub(); unsub = null }
   ref = u ? doc(db, "users", u.uid) : null;
+  if (analytics) setUserId(analytics, u ? u.uid : null);
   if (!u) { closeMenu(); return show() }
   show("saving");
   try {
@@ -113,7 +125,7 @@ document.getElementById("acctOut").onclick = async () => { closeMenu(); await si
 btn.onclick = async () => {
   if (user) return menu.hidden ? openMenu() : closeMenu();
   const provider = new GoogleAuthProvider();
-  try { await signInWithPopup(auth, provider) }
+  try { await signInWithPopup(auth, provider); window.analyticsEvent && window.analyticsEvent("login", { method: "google" }) }
   catch (e) {
     if (e.code === "auth/popup-blocked") return signInWithRedirect(auth, provider);
     if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") { console.error(e); alert("Connexion impossible : " + e.code) }
