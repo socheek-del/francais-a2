@@ -213,7 +213,15 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
 .account .g { display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.8rem }
 .account[data-state="saving"] span:last-child, .account[data-state="offline"] span:last-child { color: var(--muted) }
 .account[data-state="error"] { border-color: var(--bad); color: var(--bad) }
-@media (max-width: 820px) { .overall { flex-wrap: wrap; row-gap: 12px } .overall::before { content: ""; flex-basis: 100%; order: -1 } .account { order: -2 } }
+@media (max-width: 820px) { .overall { flex-wrap: wrap; row-gap: 12px } .overall::before { content: ""; flex-basis: 100%; order: -1 } .acct { order: -2 } .acct-menu { right: auto; left: 0 } }
+.acct { position: relative; align-self: center }
+.acct-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 240px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px color-mix(in srgb, var(--fg) 14%, transparent); padding: 6px; display: flex; flex-direction: column }
+.acct-menu[hidden] { display: none }
+.acct-who { display: flex; flex-direction: column; padding: 8px 10px 6px; font-size: 0.85rem }
+.acct-who span { color: var(--muted); overflow-wrap: anywhere }
+.acct-status { font-size: 0.8rem; color: var(--muted); padding: 0 10px 8px; border-bottom: 1px solid var(--line); margin-bottom: 4px }
+.acct-menu button { text-align: left; border: 0; background: none; color: var(--fg); font: inherit; font-size: 0.88rem; padding: 8px 10px; border-radius: 8px; cursor: pointer }
+.acct-menu button:hover, .acct-menu button:focus-visible { background: var(--sunk) }
 </style>
 
 </head>
@@ -225,7 +233,15 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
       <p class="src">Exercices et fiches de règles pour les niveaux A1 et A2. <span id="syncNote">Ta progression reste dans ce navigateur.</span></p>
     </div>
     <div class="overall">
-      <button class="account" id="account" hidden></button>
+      <div class="acct">
+        <button class="account" id="account" hidden aria-haspopup="menu" aria-expanded="false"></button>
+        <div class="acct-menu" id="acctMenu" role="menu" hidden>
+          <div class="acct-who"><b id="acctName"></b><span id="acctEmail"></span></div>
+          <div class="acct-status" id="acctStatus"></div>
+          <button role="menuitem" id="acctSync">Synchroniser maintenant</button>
+          <button role="menuitem" id="acctOut">Se déconnecter</button>
+        </div>
+      </div>
       <div class="stat"><b id="statTopics">0/35</b><span class="label">chapitres maîtrisés</span></div>
       <div class="stat"><b id="statEx">0/0</b><span class="label">exercices réussis</span></div>
     </div>
@@ -244,12 +260,12 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
 </div>
 
 
-<script src="js/grammar.js?v=6"></script>
-<script src="js/verbs.js?v=6"></script>
-<script src="js/book.js?v=6"></script>
-<script src="js/sets.js?v=6"></script>
-<script src="js/basics.js?v=6"></script>
-<script src="js/app.js?v=6"></script>
-<script type="module" src="js/sync.js?v=6"></script>
+<script src="js/grammar.js?v=7"></script>
+<script src="js/verbs.js?v=7"></script>
+<script src="js/book.js?v=7"></script>
+<script src="js/sets.js?v=7"></script>
+<script src="js/basics.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
+<script type="module" src="js/sync.js?v=7"></script>
 </body>
 </html>

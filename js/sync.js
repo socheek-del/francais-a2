@@ -26,7 +26,8 @@ const DEVICE = (() => {
 
 const btn = document.getElementById("account");
 const note = document.getElementById("syncNote");
-let user = null, ref = null, unsub = null, timer = null;
+const menu = document.getElementById("acctMenu");
+let user = null, ref = null, unsub = null, timer = null, lastSync = null;
 
 function show(state) {
   btn.hidden = false;
@@ -40,7 +41,11 @@ function show(state) {
   const label = { saving: "Enregistrement…", saved: "Synchronisé", offline: "Hors ligne", error: "Erreur de synchro" }[state] || "Synchronisé";
   const pic = user.photoURL ? `<img src="${user.photoURL}" alt="" referrerpolicy="no-referrer">` : `<span class="g" aria-hidden="true">${(user.displayName || "?")[0]}</span>`;
   btn.innerHTML = `${pic}<span>${label}</span>`;
-  btn.title = `Connecté : ${user.email}. Clique pour te déconnecter.`;
+  btn.title = `Connecté : ${user.email}`;
+  document.getElementById("acctName").textContent = user.displayName || "";
+  document.getElementById("acctEmail").textContent = user.email || "";
+  document.getElementById("acctStatus").textContent = state === "saved" && lastSync
+    ? `${label} à ${lastSync.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}` : label;
   note.textContent = "Ta progression est sauvegardée dans ton compte.";
 }
 
@@ -68,6 +73,7 @@ async function push() {
   show(navigator.onLine ? "saving" : "offline");
   try {
     await setDoc(ref, { progress: clean(window.progress.get()), device: DEVICE, updatedAt: serverTimestamp() });
+    lastSync = new Date();
     show(navigator.onLine ? "saved" : "offline");
   } catch (e) { console.error(e); show("error") }
 }
@@ -77,7 +83,7 @@ onAuthStateChanged(auth, async u => {
   user = u;
   if (unsub) { unsub(); unsub = null }
   ref = u ? doc(db, "users", u.uid) : null;
-  if (!u) return show();
+  if (!u) { closeMenu(); return show() }
   show("saving");
   try {
     const snap = await getDoc(ref);
@@ -92,15 +98,20 @@ onAuthStateChanged(auth, async u => {
     if (d.device === DEVICE || !d.progress) return;
     const cur = window.progress.get();
     window.progress.replace({ ...cur, t: d.progress.t || {} });
+    lastSync = new Date();
     show("saved");
   });
 });
 
+function closeMenu() { menu.hidden = true; btn.setAttribute("aria-expanded", "false") }
+function openMenu() { menu.hidden = false; btn.setAttribute("aria-expanded", "true"); document.getElementById("acctSync").focus() }
+document.addEventListener("click", e => { if (!menu.hidden && !e.target.closest(".acct")) closeMenu() });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) { closeMenu(); btn.focus() } });
+document.getElementById("acctSync").onclick = () => { closeMenu(); clearTimeout(timer); push() };
+document.getElementById("acctOut").onclick = async () => { closeMenu(); await signOut(auth) };
+
 btn.onclick = async () => {
-  if (user) {
-    if (confirm(`Te déconnecter (${user.email}) ? Ta progression reste dans ce navigateur et dans ton compte.`)) await signOut(auth);
-    return;
-  }
+  if (user) return menu.hidden ? openMenu() : closeMenu();
   const provider = new GoogleAuthProvider();
   try { await signInWithPopup(auth, provider) }
   catch (e) {
