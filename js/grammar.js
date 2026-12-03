@@ -96,7 +96,7 @@ const TOPICS = [
   F("Nous descendons ___ taxi devant l'hôtel.", "du", "descendre de + le taxi → du taxi.")
 ]},
 { id: "6", title: "Les adjectifs interrogatifs", rule: [
-  { table: [["", "Singulier", "Pluriel"], ["Masculin", "quel", "quels"], ["Féminin", "quelle", "quelles"]] },
+  { table: [["", "Singulier", "Pluriel"], ["Masculin", "quel", "quel[s]"], ["Féminin", "quel[le]", "quel[les]"]] },
   "Avec une préposition, elle se place devant quel : **À quel** voyage penses-tu ?",
   "Quel + être : **Quel est** … ? / **Quels sont** … ?",
   "Expressions : Quelle heure est-il ? Quelle est la date ? Quel jour sommes-nous ?",
@@ -203,7 +203,7 @@ const TOPICS = [
 ]},
 { id: "13", title: "Le passé récent (venir de)", rule: [
   "**venir (présent) + de + infinitif** = *just did*.",
-  { table: [["je viens de finir", "nous venons de finir"], ["tu viens de finir", "vous venez de finir"], ["il / elle / on vient de finir", "ils / elles viennent de finir"]] }],
+  { table: [["je vien[s] de finir", "nous ven[ons] de finir"], ["tu vien[s] de finir", "vous ven[ez] de finir"], ["il / elle / on vien[t] de finir", "ils / elles vienn[ent] de finir"]] }],
   items: [
   F("Je ___ finir. (I just finished)", ["viens de"], "je viens de + infinitif."),
   F("Nous ___ manger.", ["venons de"], "nous venons de."),
@@ -228,7 +228,7 @@ const TOPICS = [
   M("Tu manges. = ?", "You are eating.", ["You were eating.", "You just ate."], "Le présent simple couvre « am / are -ing ».")
 ]},
 { id: "15", title: "Les pronoms possessifs", rule: [
-  { table: [["", "m. sing.", "f. sing.", "m. pl.", "f. pl."], ["mine", "le mien", "la mienne", "les miens", "les miennes"], ["yours (tu)", "le tien", "la tienne", "les tiens", "les tiennes"], ["his / hers", "le sien", "la sienne", "les siens", "les siennes"], ["ours", "le nôtre", "la nôtre", "les nôtres", "les nôtres"], ["yours (vous)", "le vôtre", "la vôtre", "les vôtres", "les vôtres"], ["theirs", "le leur", "la leur", "les leurs", "les leurs"]] },
+  { table: [["", "m. sing.", "f. sing.", "m. pl.", "f. pl."], ["mine", "le mien", "la mien[ne]", "les mien[s]", "les mien[nes]"], ["yours (tu)", "le tien", "la tien[ne]", "les tien[s]", "les tien[nes]"], ["his / hers", "le sien", "la sien[ne]", "les sien[s]", "les sien[nes]"], ["ours", "le nôtre", "la nôtre", "les nôtre[s]", "les nôtre[s]"], ["yours (vous)", "le vôtre", "la vôtre", "les vôtre[s]", "les vôtre[s]"], ["theirs", "le leur", "la leur", "les leur[s]", "les leur[s]"]] },
   "Le pronom s'accorde avec **l'objet possédé**, pas avec le possesseur.",
   ex("J'aime bien tes chaussures, mais je préfère les miennes.", "I like your shoes but I prefer mine.")],
   items: [
@@ -479,7 +479,7 @@ const TOPICS = [
   F("Ils ___ venir ce soir, mais ils ont annulé. (were supposed to)", "devaient", "Imparfait.")
 ]},
 { id: "19-xvi", sub: "xvi", title: "Les nombres approximatifs", rule: [
-  { table: [["10", "une dizaine"], ["12", "une douzaine"], ["15", "une quinzaine"], ["20", "une vingtaine"], ["30", "une trentaine"], ["40", "une quarantaine"], ["50", "une cinquantaine"], ["60", "une soixantaine"], ["100", "une centaine"]] },
+  { table: [["10", "une diz[aine]"], ["12", "une douz[aine]"], ["15", "une quinz[aine]"], ["20", "une vingt[aine]"], ["30", "une trent[aine]"], ["40", "une quarant[aine]"], ["50", "une cinquant[aine]"], ["60", "une soixant[aine]"], ["100", "une cent[aine]"]] },
   "+ **de** + nom : *une dizaine de chats* = about ten cats. *deux douzaines de pommes* = two dozen apples."],
   items: [
   F("J'ai une ___ de chats. (about 10)", "dizaine", "10 → une dizaine."),

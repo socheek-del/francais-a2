@@ -49,8 +49,9 @@ const totalEx = TOPICS.reduce((n, t) => n + t.count, 0);
 
 // ---------- utilitaires ----------
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
-const plain = s => String(s).replace(/\*\*?/g, "");
+// parl[ons] : la partie entre crochets est la terminaison (ou la lettre) qui suit le modèle, mise en évidence.
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/\[([^\]\s<>]+)\]/g, '<span class="end">$1</span>');
+const plain = s => String(s).replace(/\*\*?/g, "").replace(/\[([^\]\s]+)\]/g, "$1");
 const norm = s => s.toLowerCase().replace(/[’`]/g, "'").replace(/…/g, "...").replace(/\s+/g, " ").replace(/\s*'\s*/g, "'").replace(/\s*([?!.,;:])/g, "$1").replace(/[.!?;,]+$/, "").trim();
 const strip = s => norm(s).normalize("NFD").replace(/[̀-ͯ]/g, "");
 const fold = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");

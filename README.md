@@ -30,6 +30,8 @@ python3 -m http.server 8765
 - `ord`: put the words in order
 - `match`: match pairs
 
+In the rulebook (`js/book.js`, `js/basics.js`, rule recaps in `js/grammar.js`), square brackets mark the part of a word that follows the pattern, usually the ending: `parl[ons]`, `finir[ai]`, `mien[ne]`. It is shown highlighted and ignored by search.
+
 To add exercises to a chapter, add a set to `EXTRA_SETS` in `js/sets.js`, keyed by the chapter id.
 
 ## Sync
