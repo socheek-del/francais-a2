@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Exercices et fiches de règles de grammaire française, niveaux A1 et A2.">
+<meta name="description" content="Exercices, fiches de règles et cartes de vocabulaire en français, niveaux A1 et A2.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230b6e66%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2218%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22700%22%3EA2%3C/text%3E%3C/svg%3E">
 <title>Grammaire A1–A2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,7 +128,7 @@ details.rule[open] summary::after { content: "Masquer" }
 .dots i.r { background: var(--ok) } .dots i.w { background: var(--bad) }
 .foot { display: flex; justify-content: flex-end }
 
-.viewtabs { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; align-self: flex-start }
+.viewtabs { display: inline-grid; grid-template-columns: repeat(3, auto); gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; align-self: flex-start }
 .viewtabs button { border: 0; background: transparent; color: var(--muted); padding: 8px 18px; border-radius: 9px; font-weight: 700 }
 .viewtabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
 .search { padding: 6px 6px 2px }
@@ -234,6 +234,54 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
 .cf-actions { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap }
 .danger { border: 0; border-radius: 10px; padding: 9px 16px; background: var(--bad); color: var(--surface); font: inherit; font-weight: 600; cursor: pointer }
 .danger:hover { filter: brightness(1.08) }
+/* vocabulaire */
+.vcard { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 20px }
+.vtrack { display: flex; flex-direction: column; gap: 10px; width: 100% }
+.vnums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+.vnums div { display: flex; flex-direction: column }
+.vnums b { font-family: var(--font-display); font-size: 1.35rem; line-height: 1.1; font-variant-numeric: tabular-nums }
+.vtrack.big .vnums b { font-size: 2rem }
+.vnums div:first-child b { color: var(--accent) }
+.vbar, .vmeter { display: flex; height: 8px; background: var(--sunk); border-radius: 99px; overflow: hidden }
+.vbar span, .vmeter span { height: 100%; transition: width .3s }
+.vbar .m, .vmeter .m { background: var(--accent) } .vbar .l, .vmeter .l { background: color-mix(in srgb, var(--accent) 35%, var(--sunk)) }
+.topic .vmeter { height: 4px; border-radius: 99px }
+.topic .due { color: var(--accent) }
+.vstart { display: flex; gap: 12px; align-items: center; flex-wrap: wrap }
+.vstart .primary { font-size: 1.05rem; padding: 13px 22px }
+.primary:disabled { opacity: .55; cursor: default }
+.vopts { display: flex; flex-wrap: wrap; gap: 14px 22px; border-top: 1px solid var(--line); padding-top: 16px }
+.vopts label { display: flex; flex-direction: column; gap: 6px }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 3px; background: var(--sunk); border-radius: 10px; padding: 3px }
+.seg button { border: 0; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 8px; font-size: 0.88rem; font-weight: 600 }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px color-mix(in srgb, var(--fg) 15%, transparent) }
+.vlist h4 { margin: 10px 0 2px; font-family: var(--font-display); font-size: 0.95rem }
+.vwords td { white-space: normal !important; vertical-align: middle }
+.vwords td.en { color: var(--muted) }
+.say { border: 0; background: none; padding: 5px; border-radius: 8px; line-height: 0; color: var(--accent); vertical-align: middle }
+.say:hover { background: var(--accent-soft) }
+.vfront .say { padding: 7px } .vfront .say svg { width: 26px; height: 26px }
+.flash { min-height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 28px 18px }
+.vfront { display: flex; align-items: center; gap: 6px; justify-content: center; flex-wrap: wrap }
+.vword { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 6vw, 2.5rem); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance }
+.vword.en { font-family: var(--font-body); font-weight: 600; font-size: clamp(1.4rem, 5vw, 1.9rem) }
+.vsep { width: 56px; height: 2px; background: var(--line); border-radius: 2px }
+.vans { font-size: clamp(1.2rem, 4vw, 1.5rem); color: var(--muted); font-weight: 600 }
+.vans.fr { color: var(--fg); font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 5.5vw, 2.2rem) }
+.vreveal { flex-direction: column; align-items: center }
+.vreveal .primary { min-width: min(100%, 320px); padding: 13px 22px; font-size: 1.05rem }
+.rates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px }
+.rate { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; text-align: left; border: 1.5px solid var(--line); background: var(--bg); border-radius: 12px; padding: 10px 12px }
+.rate kbd { grid-row: 1 / 3; font-family: var(--font-body); font-size: 0.72rem; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 5px }
+.rate span { font-weight: 700 } .rate small { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums }
+.rate.again span { color: var(--bad) } .rate.again:hover { border-color: var(--bad); background: var(--bad-soft) }
+.rate.hard span { color: var(--warn) } .rate.hard:hover { border-color: var(--warn); background: var(--warn-soft) }
+.rate.good span { color: var(--ok) } .rate.good:hover, .rate.good:focus-visible { border-color: var(--ok); background: var(--ok-soft) }
+.rate.easy span { color: var(--accent) } .rate.easy:hover { border-color: var(--accent); background: var(--accent-soft) }
+.vmix-wrap { padding: 8px 0 4px; position: sticky; top: 0; z-index: 3; background: var(--surface) }
+.vmix { background: var(--sunk) }
+.grp-head.static { cursor: default; position: static }
+@media (max-width: 560px) { .rates { grid-template-columns: repeat(2, minmax(0, 1fr)) } .vnums { grid-template-columns: repeat(2, minmax(0, 1fr)) } .viewtabs button { padding: 8px 12px } }
 </style>
 
 </head>
@@ -242,7 +290,7 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
   <div class="top">
     <div>
       <h1>Grammaire A1–A2</h1>
-      <p class="src">Exercices et fiches de règles pour les niveaux A1 et A2. <span id="syncNote">Ta progression reste dans ce navigateur.</span></p>
+      <p class="src">Exercices, fiches de règles et vocabulaire pour les niveaux A1 et A2. <span id="syncNote">Ta progression reste dans ce navigateur.</span></p>
     </div>
     <div class="overall">
       <div class="acct">
@@ -254,14 +302,15 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
           <button role="menuitem" id="acctOut">Se déconnecter</button>
         </div>
       </div>
-      <div class="stat"><b id="statTopics">0/35</b><span class="label">chapitres maîtrisés</span></div>
-      <div class="stat"><b id="statEx">0/0</b><span class="label">exercices réussis</span></div>
+      <div class="stat"><b id="statTopics">0/35</b><span class="label" id="statTopicsL">chapitres maîtrisés</span></div>
+      <div class="stat"><b id="statEx">0/0</b><span class="label" id="statExL">exercices réussis</span></div>
     </div>
   </div>
   <div class="meter"><span id="overallBar" style="width:0%"></span></div>
   <div class="viewtabs" role="group" aria-label="Mode">
     <button id="vEx" aria-pressed="true">Exercices</button>
     <button id="vRules" aria-pressed="false">Règles</button>
+    <button id="vVoc" aria-pressed="false">Vocabulaire</button>
   </div>
 
   <div class="grid">
@@ -278,12 +327,14 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
 </div>
 
 
-<script src="js/grammar.js?v=11"></script>
-<script src="js/verbs.js?v=11"></script>
-<script src="js/book.js?v=11"></script>
-<script src="js/sets.js?v=11"></script>
-<script src="js/basics.js?v=11"></script>
-<script src="js/app.js?v=11"></script>
-<script type="module" src="js/sync.js?v=11"></script>
+<script src="js/grammar.js?v=12"></script>
+<script src="js/verbs.js?v=12"></script>
+<script src="js/book.js?v=12"></script>
+<script src="js/sets.js?v=12"></script>
+<script src="js/basics.js?v=12"></script>
+<script src="js/vocab-data.js?v=12"></script>
+<script src="js/vocab.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
+<script type="module" src="js/sync.js?v=12"></script>
 </body>
 </html>

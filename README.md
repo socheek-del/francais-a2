@@ -19,6 +19,8 @@ python3 -m http.server 8765
 | `js/basics.js` | A1–A2 fundamentals (23 chapters: present tense, articles, pronouns, futur, impératif, conditionnel, subjonctif, questions…) |
 | `js/sets.js` | Extra exercise sets (passé composé, imparfait, y/en, negation in 6 sets, passive voice in 6 sets, relatives, possessives, demonstratives) |
 | `js/app.js` | The app: exercises, rulebook, search, progress |
+| `js/vocab-data.js` | Vocabulary: 566 words in 29 themes (27 from the textbook's multilingual lexicon, 2 A1 supplements) |
+| `js/vocab.js` | Vocabulary flashcards: spaced repetition (FSRS-5, 90 % retention), learning steps, mixed mode, text-to-speech |
 | `js/sync.js` | Google sign-in and progress sync with Firestore (Firebase project `grammaire-a1-a2`) |
 | `firestore.rules` | Each user can read and write only `users/{uid}` and below |
 
@@ -33,6 +35,17 @@ python3 -m http.server 8765
 In the rulebook (`js/book.js`, `js/basics.js`, rule recaps in `js/grammar.js`), square brackets mark the part of a word that follows the pattern, usually the ending: `parl[ons]`, `finir[ai]`, `mien[ne]`. It is shown highlighted and ignored by search.
 
 To add exercises to a chapter, add a set to `EXTRA_SETS` in `js/sets.js`, keyed by the chapter id.
+
+## Vocabulary
+
+The **Vocabulaire** tab turns the lexicon into flashcards. A session puts due reviews first and mixes in new words (10–50 per session, your choice). You recall the answer, flip the card, then grade it: À revoir / Difficile / Bien / Facile (keys 1–4, Space to flip, A to hear the word).
+
+- New and forgotten words go through same-session steps (1 min, 10 min) until you recall them.
+- After that, FSRS-5 (Anki's scheduler, default parameters) spaces reviews for 90 % recall: about 4 days, then 2 weeks, 6 weeks…
+- A word counts as **memorised** once its stability reaches 7 days, i.e. you recalled it after a real gap. Easy on a word you already know schedules it 2 weeks out, so known words leave the queue fast.
+- *Tout mélanger* interleaves all themes; a theme on its own keeps the lexicon order.
+
+Card state lives in `progress.v.c` (keyed by a hash of the French word) and syncs like the rest of the progress.
 
 ## Sync
 

@@ -22,7 +22,7 @@ const store = {
 };
 let P = store.get();               // { last, view, sel: {tid: setId}, t: { tid: { setId: { r: {idx: 1|0}, best, runs } } } }
 P.t = P.t || {}; P.sel = P.sel || {}; P.open = P.open || {};
-let view = P.view === "rules" ? "rules" : "ex";
+let view = ["rules", "voc"].includes(P.view) ? P.view : "ex";
 const sp = (tid, sid) => { const t = (P.t[tid] = P.t[tid] || {}); return (t[sid] = t[sid] || { r: {}, best: 0, runs: 0 }) };
 const save = () => { store.set(P); if (window.onProgressSave) window.onProgressSave() };
 
@@ -31,7 +31,7 @@ window.progress = {
   get: () => P,
   replace(next) {
     P = next; P.t = P.t || {}; P.sel = P.sel || {}; P.open = P.open || {};
-    store.set(P); route();
+    store.set(P); if (!document.getElementById("vdrill")) route(); else renderRail(P.v && P.v.last);
   }
 };
 
@@ -110,6 +110,9 @@ function snippet(text, q) {
 const rail = document.getElementById("rail");
 let query = "";
 function renderRail(current) {
+  if (view === "voc") return VOC.renderRail(current);
+  document.getElementById("statTopicsL").textContent = "chapitres maîtrisés";
+  document.getElementById("statExL").textContent = "exercices réussis";
   const row = t => {
     const s = topicStats(t);
     return `<button class="topic" data-id="${t.id}" aria-current="${t.id === current}">
@@ -504,7 +507,7 @@ function renderClearBar() {
 async function clearAll() {
   const all = TOPICS.map(topicStats), ok = all.reduce((n, x) => n + x.ok, 0);
   if (!await confirmClear("Effacer toute la progression ?", `Tous les chapitres repartent de zéro (${ok} exercices réussis jusqu'ici). Si tu es connecté, ton compte est aussi remis à zéro. Impossible d'annuler.`, "Tout effacer")) return;
-  P = { t: {}, sel: {}, open: P.open, view }; save(); track("clear_progress", { scope: "all" });
+  P = { t: {}, sel: {}, open: P.open, view, v: P.v }; save(); track("clear_progress", { scope: "all" });
   run = null; parked = {};
   route();
 }
@@ -514,12 +517,25 @@ function setView(v) {
   view = v; P.view = v; save();
   document.getElementById("vEx").setAttribute("aria-pressed", String(v === "ex"));
   document.getElementById("vRules").setAttribute("aria-pressed", String(v === "rules"));
+  document.getElementById("vVoc").setAttribute("aria-pressed", String(v === "voc"));
 }
-document.getElementById("vEx").onclick = () => { const inT = cur && document.body.classList.contains("in-topic"); setView("ex"); if (inT) location.hash = "t-" + cur.id; else route() };
-document.getElementById("vRules").onclick = () => { const inT = cur && document.body.classList.contains("in-topic"); setView("rules"); if (inT) location.hash = "r-" + cur.id; else route() };
+// Passer d'un mode à l'autre : garder le chapitre ouvert ; en quittant le vocabulaire, retirer son adresse.
+function switchView(v, prefix) {
+  const inT = view !== "voc" && cur && document.body.classList.contains("in-topic");
+  setView(v);
+  if (inT) location.hash = prefix + "-" + cur.id;
+  else if (location.hash.startsWith("#v")) location.hash = "";
+  else route();
+}
+document.getElementById("vEx").onclick = () => switchView("ex", "t");
+document.getElementById("vRules").onclick = () => switchView("rules", "r");
+document.getElementById("vVoc").onclick = () => { if (location.hash === "#v") route(); else location.hash = "v" };
 
 function route() {
   parkRun();
+  const v = location.hash.match(/^#v(?:-(.+))?$/);
+  if (v) { setView("voc"); return VOC.open(v[1] && VOC.has(v[1]) ? v[1] : null) }
+  if (view === "voc") { setView("voc"); return VOC.open(null) }
   const m = location.hash.match(/^#([tr])-(.+)$/);
   if (m && byId(m[2])) {
     setView(m[1] === "r" ? "rules" : "ex");

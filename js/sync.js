@@ -74,6 +74,10 @@ function merge(local, remote) {
       out.t[tid][sid] = { r: { ...lo.r, ...hi.r }, best: Math.max(x.best || 0, y.best || 0), runs: Math.max(x.runs || 0, y.runs || 0) };
     }
   }
+  // Vocabulaire : pour chaque mot, garder la carte révisée le plus récemment.
+  const va = (local.v || {}).c || {}, vb = (remote.v || {}).c || {};
+  out.v = { ...(remote.v || {}), ...(local.v || {}), c: { ...vb } };
+  for (const [id, c] of Object.entries(va)) if (!vb[id] || (c.l || 0) >= (vb[id].l || 0)) out.v.c[id] = c;
   return out;
 }
 
@@ -109,7 +113,7 @@ onAuthStateChanged(auth, async u => {
     const d = s.data();
     if (d.device === DEVICE || !d.progress) return;
     const cur = window.progress.get();
-    window.progress.replace({ ...cur, t: d.progress.t || {} });
+    window.progress.replace({ ...cur, t: d.progress.t || {}, v: d.progress.v || cur.v });
     lastSync = new Date();
     show("saved");
   });
