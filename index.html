@@ -104,8 +104,10 @@ details.rule[open] summary::after { content: "Masquer" }
 .opt.right { border-color: var(--ok); background: var(--ok-soft) }
 .opt.wrong { border-color: var(--bad); background: var(--bad-soft) }
 .opt:disabled { cursor: default }
-.fill-row { display: flex; gap: 8px; flex-wrap: wrap }
-#ans { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 1.2rem; padding: 10px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg) }
+.fill-row { display: flex; gap: 8px; align-items: stretch }
+.fill-row .primary { flex: none }
+#act { scroll-margin-bottom: 28px }
+#ans { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 1.2rem; padding: 10px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg) }
 #ans:focus { outline: none; border-color: var(--accent) }
 #ans.ok { border-color: var(--ok) } #ans.bad { border-color: var(--bad) } #ans.near { border-color: var(--warn) }
 .accents { display: flex; flex-wrap: wrap; gap: 6px }
@@ -341,14 +343,14 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
 </div>
 
 
-<script src="js/grammar.js?v=14"></script>
-<script src="js/verbs.js?v=14"></script>
-<script src="js/book.js?v=14"></script>
-<script src="js/sets.js?v=14"></script>
-<script src="js/basics.js?v=14"></script>
-<script src="js/vocab-data.js?v=14"></script>
-<script src="js/vocab.js?v=14"></script>
-<script src="js/app.js?v=14"></script>
-<script type="module" src="js/sync.js?v=14"></script>
+<script src="js/grammar.js?v=15"></script>
+<script src="js/verbs.js?v=15"></script>
+<script src="js/book.js?v=15"></script>
+<script src="js/sets.js?v=15"></script>
+<script src="js/basics.js?v=15"></script>
+<script src="js/vocab-data.js?v=15"></script>
+<script src="js/vocab.js?v=15"></script>
+<script src="js/app.js?v=15"></script>
+<script type="module" src="js/sync.js?v=15"></script>
 </body>
 </html>
