@@ -24,14 +24,26 @@ let P = store.get();               // { last, view, sel: {tid: setId}, t: { tid:
 P.t = P.t || {}; P.sel = P.sel || {}; P.open = P.open || {};
 let view = ["rules", "voc"].includes(P.view) ? P.view : "ex";
 const sp = (tid, sid) => { const t = (P.t[tid] = P.t[tid] || {}); return (t[sid] = t[sid] || { r: {}, best: 0, runs: 0 }) };
-const save = () => { store.set(P); if (window.onProgressSave) window.onProgressSave() };
+// N'envoie rien à la synchro si rien n'a changé (ouvrir le même chapitre, par exemple).
+let lastSaved = JSON.stringify(P);
+const save = () => {
+  const s = JSON.stringify(P);
+  if (s === lastSaved) return;
+  lastSaved = s; store.set(P);
+  if (window.onProgressSave) window.onProgressSave();
+};
 
 // Accès pour la synchronisation (js/sync.js).
+// Une mise à jour venant du compte ne met à jour que les compteurs : la page n'est pas reconstruite,
+// pour ne pas faire défiler ni déplacer le focus pendant qu'on lit ou qu'on répond, et rien n'est renvoyé.
 window.progress = {
   get: () => P,
   replace(next) {
     P = next; P.t = P.t || {}; P.sel = P.sel || {}; P.open = P.open || {};
-    store.set(P); if (!document.getElementById("vdrill")) route(); else renderRail(P.v && P.v.last);
+    lastSaved = JSON.stringify(P); store.set(P);
+    const inTopic = document.body.classList.contains("in-topic");
+    renderRail(!inTopic ? null : view === "voc" ? P.v && P.v.last : cur && cur.id);
+    if (view === "ex" && cur && document.getElementById("sets")) renderSets();
   }
 };
 
