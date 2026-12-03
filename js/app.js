@@ -348,12 +348,10 @@ function renderQ() {
     document.getElementById("m0").focus({ preventScroll: true });
   } else {
     d.innerHTML = `${prog}${head}
-      <div class="accents">${["é","è","ê","à","â","ù","û","ç","î","ô","œ","…"].map(c => `<button type="button" tabindex="-1" data-c="${c}">${c}</button>`).join("")}</div>
-      <div class="fill-row"><input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Ta réponse" placeholder="${it.t === "tr" ? "Écris toute la phrase…" : "Ta réponse…"}"><button class="primary" id="check">Vérifier</button></div>${fbAct}`;
+      <div class="fill-row"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse" placeholder="${it.t === "tr" ? "Écris toute la phrase…" : "Ta réponse…"}"><button class="primary" id="check">Vérifier</button></div>
+      <div class="accents">${["é","è","ê","à","â","ù","û","ç","î","ô","œ","…"].map(c => `<button type="button" tabindex="-1" data-c="${c}">${c}</button>`).join("")}</div>${fbAct}`;
     const inp = document.getElementById("ans");
     inp.focus({ preventScroll: true });
-    // Sur téléphone : toucher un accent ne doit pas fermer le clavier.
-    d.querySelectorAll(".accents button").forEach(b => b.onpointerdown = e => e.preventDefault());
     d.querySelectorAll(".accents button").forEach(b => b.onclick = () => {
       const s = inp.selectionStart ?? inp.value.length;
       inp.value = inp.value.slice(0, s) + b.dataset.c + inp.value.slice(inp.selectionEnd ?? s);
@@ -386,8 +384,6 @@ function feedback(cls, title, it, filled) {
   const nx = document.getElementById("next");
   nx.onclick = () => { run.pos++; renderQ() };
   nx.focus({ preventScroll: true });
-  // Le clavier du téléphone se ferme : amener l'explication et « Suivant » à l'écran.
-  requestAnimationFrame(() => document.getElementById("act").scrollIntoView({ block: "nearest", behavior: "smooth" }));
 }
 const curItem = () => [run.order[run.pos], curSet.items[run.order[run.pos]]];
 function answerMC(i) {
