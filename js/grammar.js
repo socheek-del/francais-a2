@@ -203,7 +203,7 @@ const TOPICS = [
 ]},
 { id: "13", title: "Le passé récent (venir de)", rule: [
   "**venir (présent) + de + infinitif** = *just did*.",
-  { table: [["je vien[s] de finir", "nous ven[ons] de finir"], ["tu vien[s] de finir", "vous ven[ez] de finir"], ["il / elle / on vien[t] de finir", "ils / elles vienn[ent] de finir"]] }],
+  { table: [["je viens de finir", "nous venons de finir"], ["tu viens de finir", "vous venez de finir"], ["il / elle / on vient de finir", "ils / elles viennent de finir"]] }],
   items: [
   F("Je ___ finir. (I just finished)", ["viens de"], "je viens de + infinitif."),
   F("Nous ___ manger.", ["venons de"], "nous venons de."),
