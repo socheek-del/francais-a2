@@ -214,8 +214,22 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
 .account .g { display: grid; place-items: center; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.8rem }
 .account[data-state="saving"] span:last-child, .account[data-state="offline"] span:last-child { color: var(--muted) }
 .account[data-state="error"] { border-color: var(--bad); color: var(--bad) }
-@media (max-width: 820px) { .overall { flex-wrap: wrap; row-gap: 12px } .overall::before { content: ""; flex-basis: 100%; order: -1 } .acct { order: -2 } .acct-menu { right: auto; left: 0 } }
 .acct { position: relative; align-self: center }
+/* Téléphone : le compte devient un avatar dans le coin, à côté du titre ; un point indique l'état de la synchro. */
+@media (max-width: 820px) {
+  .top { position: relative }
+  .top > div:first-child { padding-right: 48px }
+  .acct { position: absolute; top: 0; right: 0 }
+  .account { padding: 3px; gap: 0; position: relative }
+  .account > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+  .account img, .account .g { width: 36px; height: 36px; font-size: 0.95rem }
+  .account[data-state="saved"]::after, .account[data-state="saving"]::after, .account[data-state="offline"]::after, .account[data-state="error"]::after {
+    content: ""; position: absolute; right: 1px; bottom: 1px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--bg); background: var(--ok) }
+  .account[data-state="saving"]::after, .account[data-state="offline"]::after { background: var(--muted) }
+  .account[data-state="error"]::after { background: var(--bad) }
+  .overall { justify-content: flex-start }
+  .stat { align-items: flex-start }
+}
 .acct-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 240px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 24px color-mix(in srgb, var(--fg) 14%, transparent); padding: 6px; display: flex; flex-direction: column }
 .acct-menu[hidden] { display: none }
 .acct-who { display: flex; flex-direction: column; padding: 8px 10px 6px; font-size: 0.85rem }
@@ -327,14 +341,14 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
 </div>
 
 
-<script src="js/grammar.js?v=13"></script>
-<script src="js/verbs.js?v=13"></script>
-<script src="js/book.js?v=13"></script>
-<script src="js/sets.js?v=13"></script>
-<script src="js/basics.js?v=13"></script>
-<script src="js/vocab-data.js?v=13"></script>
-<script src="js/vocab.js?v=13"></script>
-<script src="js/app.js?v=13"></script>
-<script type="module" src="js/sync.js?v=13"></script>
+<script src="js/grammar.js?v=14"></script>
+<script src="js/verbs.js?v=14"></script>
+<script src="js/book.js?v=14"></script>
+<script src="js/sets.js?v=14"></script>
+<script src="js/basics.js?v=14"></script>
+<script src="js/vocab-data.js?v=14"></script>
+<script src="js/vocab.js?v=14"></script>
+<script src="js/app.js?v=14"></script>
+<script type="module" src="js/sync.js?v=14"></script>
 </body>
 </html>

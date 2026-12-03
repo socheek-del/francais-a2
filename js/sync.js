@@ -44,7 +44,7 @@ function show(state) {
   btn.hidden = false;
   btn.dataset.state = state;
   if (!user) {
-    btn.innerHTML = `<span class="g" aria-hidden="true">G</span><span>Se connecter</span>`;
+    btn.innerHTML = `<span class="g" aria-hidden="true"><svg viewBox="0 0 24 24" width="62%" height="62%"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21a8 8 0 0 1 16 0z" fill="currentColor"/></svg></span><span>Se connecter</span>`;
     btn.title = "Connecte-toi avec Google pour garder ta progression sur tous tes appareils.";
     note.textContent = "Ta progression reste dans ce navigateur. Connecte-toi pour la sauvegarder.";
     return;
