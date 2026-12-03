@@ -174,6 +174,14 @@ function go(id) { location.hash = (view === "rules" ? "r-" : "t-") + id }
 // ---------- vue Règles ----------
 const main = document.getElementById("main");
 let cur = null, curSet = null, run = null, pendingSec = null;
+// Série en cours mise de côté quand on quitte les exercices (fiche, retour du navigateur),
+// pour la reprendre au même endroit en revenant : { [tid]: { sid, run } }.
+let parked = {};
+function parkRun() {
+  if (!cur || !curSet || !run || !document.getElementById("drill")) return;
+  if (run.results.length >= run.order.length) return; // série terminée : rien à reprendre
+  parked[cur.id] = { sid: curSet.id, run };
+}
 
 function blockHTML(b, k) {
   if (typeof b === "string") return `<p>${md(b)}</p>`;
@@ -248,7 +256,9 @@ function openTopic(id) {
     <section class="drill" id="drill" aria-live="polite"></section>
     <div class="chap-foot" id="chapFoot"></div>`;
   document.getElementById("back").onclick = () => { location.hash = "" };
-  selectSet(pick.id);
+  const keep = parked[cur.id]; delete parked[cur.id];
+  if (keep && cur.sets.some(x => x.id === keep.sid)) resumeRun(keep);
+  else selectSet(pick.id);
   renderRail(cur.id);
   window.scrollTo({ top: 0 });
 }
@@ -272,6 +282,15 @@ function selectSet(sid) {
   renderSets();
   renderClearBar();
   startRun(pickOrder(curSet));
+}
+function resumeRun(keep) {
+  curSet = cur.sets.find(s => s.id === keep.sid);
+  P.sel[cur.id] = curSet.id; save();
+  renderSets();
+  renderClearBar();
+  run = keep.run;
+  run.pos = run.results.length; // une question déjà corrigée : passer à la suivante
+  renderQ();
 }
 function pickOrder(s) {
   const r = sp(cur.id, s.id).r;
@@ -485,6 +504,7 @@ async function clearAll() {
   const all = TOPICS.map(topicStats), ok = all.reduce((n, x) => n + x.ok, 0);
   if (!await confirmClear("Effacer toute la progression ?", `Tous les chapitres repartent de zéro (${ok} exercices réussis jusqu'ici). Si tu es connecté, ton compte est aussi remis à zéro. Impossible d'annuler.`, "Tout effacer")) return;
   P = { t: {}, sel: {}, open: P.open, view }; save(); track("clear_progress", { scope: "all" });
+  run = null; parked = {};
   route();
 }
 
@@ -498,6 +518,7 @@ document.getElementById("vEx").onclick = () => { const inT = cur && document.bod
 document.getElementById("vRules").onclick = () => { const inT = cur && document.body.classList.contains("in-topic"); setView("rules"); if (inT) location.hash = "r-" + cur.id; else route() };
 
 function route() {
+  parkRun();
   const m = location.hash.match(/^#([tr])-(.+)$/);
   if (m && byId(m[2])) {
     setView(m[1] === "r" ? "rules" : "ex");
