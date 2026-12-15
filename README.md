@@ -47,9 +47,36 @@ The **Vocabulaire** tab turns the lexicon into flashcards. A session puts due re
 
 Card state lives in `progress.v.c` (keyed by a hash of the French word) and syncs like the rest of the progress.
 
+## Carnet de mots
+Open **Carnet de mots** to choose a session, study cards that are due or unreviewed, or browse the searchable **Glossaire**. Flip a study card before rating it. Swipe left to mark it **À revoir** or right for **Je connais**. The rating buttons and arrow keys work too.
+
+Known cards advance through review intervals of 1, 3, 7, 14, 30, 60 and 120 days. A missed card returns once later in the current round when another card remains and is due again after 10 minutes if still missed. Practicing a known card before its due date preserves its scheduled review unless it is missed.
+
+Use **Ajouter** or **Modifier** for individual cards. **Importer / Exporter** accepts a file or pasted JSON, previews the changes, and exports the glossary with review dates. This example adds a card to the food session:
+
+```json
+[
+  {
+    "session": "1",
+    "category": "Les fruits",
+    "fr": "une mangue",
+    "en": "a mango",
+    "emoji": "🥭",
+    "example": "Je mange une mangue.",
+    "exampleEn": "I’m eating a mango."
+  }
+]
+```
+
+Only `session`, `fr` and `en` are required. Use session numbers `1`–`5` for the built-in decks or give a new session a name. Include an HTTPS `image` URL to display a picture. Built-in cards use bundled illustrations or emoji cues. Keep the exported `id` when changing a card's spelling or session in a file, so the import updates the same card and preserves its history. Imports add or update records and restore review dates only for cards without local review history. For changes shared by everyone, edit the fixtures in `js/vocab-seed.js`.
+
+The initial glossary was transcribed from the shared French A1 study conversation and its accessible card records. The food, dining and shopping sessions have 48, 40 and 40 cards. The recovered clothing and city lists have 77 and 93 cards. Previous ChatGPT flashcard ratings are separate from this app.
+
 ## Sync
 
 Progress lives in `localStorage` first. When you sign in, the app merges local progress with your account (`users/{uid}` in Firestore, field `progress`) and keeps them in sync; changes from another device replace local progress. The Firebase web config in `js/sync.js` is public by design; the Firestore rules protect the data.
+
+Carnet de mots uses browser storage and syncs per-card records under `users/{uid}/vocabulary` when signed in. The existing Firestore rules cover that collection.
 
 Deploy rule changes with:
 

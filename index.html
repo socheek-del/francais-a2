@@ -297,6 +297,7 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
 .grp-head.static { cursor: default; position: static }
 @media (max-width: 560px) { .rates { grid-template-columns: repeat(2, minmax(0, 1fr)) } .vnums { grid-template-columns: repeat(2, minmax(0, 1fr)) } .viewtabs button { padding: 8px 12px } }
 </style>
+<link rel="stylesheet" href="css/vocab.css?v=15">
 
 </head>
 <body>
@@ -325,12 +326,15 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
     <button id="vEx" aria-pressed="true">Exercices</button>
     <button id="vRules" aria-pressed="false">Règles</button>
     <button id="vVoc" aria-pressed="false">Vocabulaire</button>
+    <button id="vCarnet" aria-pressed="false">Carnet de mots</button>
   </div>
 
-  <div class="grid">
+  <div class="grid" id="grammarGrid">
     <nav class="rail" id="rail" aria-label="Chapitres"></nav>
     <main class="main" id="main"></main>
   </div>
+  <main id="vocab" class="vocab" hidden></main>
+  <dialog class="voc-dialog" id="vocabDialog" aria-labelledby="vocDialogTitle"></dialog>
   <dialog class="confirm" id="confirmDlg" aria-labelledby="cfTitle">
     <form method="dialog">
       <h3 id="cfTitle"></h3>
@@ -348,7 +352,10 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
 <script src="js/basics.js?v=14"></script>
 <script src="js/vocab-data.js?v=14"></script>
 <script src="js/vocab.js?v=14"></script>
-<script src="js/app.js?v=14"></script>
-<script type="module" src="js/sync.js?v=14"></script>
+<script src="js/vocab-seed.js?v=15"></script>
+<script src="js/vocab-store.js?v=15"></script>
+<script src="js/carnet.js?v=15"></script>
+<script src="js/app.js?v=15"></script>
+<script type="module" src="js/sync.js?v=15"></script>
 </body>
 </html>

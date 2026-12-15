@@ -479,7 +479,7 @@ function renderSummary() {
 }
 
 document.addEventListener("keydown", e => {
-  if (/INPUT|SELECT/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (location.hash === "#vocabulaire" || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
   const b = document.querySelector(`.opt[data-i="${+e.key - 1}"]:not(:disabled)`);
   if (b) { e.preventDefault(); b.click() }
 });
@@ -533,6 +533,11 @@ function setView(v) {
 }
 // Passer d'un mode à l'autre : garder le chapitre ouvert ; en quittant le vocabulaire, retirer son adresse.
 function switchView(v, prefix) {
+  if (location.hash === "#vocabulaire") {
+    setView(v);
+    location.hash = "";
+    return;
+  }
   const inT = view !== "voc" && cur && document.body.classList.contains("in-topic");
   setView(v);
   if (inT) location.hash = prefix + "-" + cur.id;
@@ -543,8 +548,22 @@ document.getElementById("vEx").onclick = () => switchView("ex", "t");
 document.getElementById("vRules").onclick = () => switchView("rules", "r");
 document.getElementById("vVoc").onclick = () => { if (location.hash === "#v") route(); else location.hash = "v" };
 
+document.getElementById("vCarnet").onclick = () => { location.hash = "vocabulaire" };
+
 function route() {
   parkRun();
+  const carnet = location.hash === "#vocabulaire";
+  document.getElementById("grammarGrid").hidden = carnet;
+  document.getElementById("vCarnet").setAttribute("aria-pressed", String(carnet));
+  if (carnet) {
+    document.body.classList.remove("in-topic");
+    for (const id of ["vEx", "vRules", "vVoc"]) document.getElementById(id).setAttribute("aria-pressed", "false");
+    const wasHidden = document.getElementById("vocab").hidden;
+    Vocabulary.show();
+    if (wasHidden) window.scrollTo({ top: 0 });
+    return;
+  }
+  Vocabulary.hide();
   const v = location.hash.match(/^#v(?:-(.+))?$/);
   if (v) { setView("voc"); return VOC.open(v[1] && VOC.has(v[1]) ? v[1] : null) }
   if (view === "voc") { setView("voc"); return VOC.open(null) }

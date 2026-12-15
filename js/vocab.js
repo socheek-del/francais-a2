@@ -293,7 +293,7 @@ const VOC = (() => {
   }
 
   document.addEventListener("keydown", e => {
-    if (view !== "voc" || !sess || !document.getElementById("vdrill") || e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (location.hash === "#vocabulaire" || view !== "voc" || !sess || !document.getElementById("vdrill") || e.metaKey || e.ctrlKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     if ((e.key === " " || e.key === "Enter") && !sess.shown && sess.cur) { e.preventDefault(); reveal() }
     else if (sess.shown && /^[1-4]$/.test(e.key)) { e.preventDefault(); rate(+e.key) }
     else if (e.key === " " && sess.shown) { e.preventDefault(); rate(3) }

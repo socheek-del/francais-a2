@@ -3,7 +3,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 import { getAnalytics, logEvent, setUserId, isSupported } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-analytics.js";
-import { initializeFirestore, persistentLocalCache, doc, getDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, collection, doc, getDoc, setDoc, onSnapshot, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 
 // La config web Firebase n'est pas secrète : les règles Firestore protègent les données.
 const app = initializeApp({
@@ -137,3 +137,101 @@ btn.onclick = async () => {
 };
 window.addEventListener("online", () => user && push());
 window.addEventListener("offline", () => user && show("offline"));
+
+// Vocabulary uses per-card records so a glossary import and a review on another
+// device can sync independently. Transactions preserve newer edits on retry.
+let stopVocabSync = () => {};
+onAuthStateChanged(auth, account => {
+  stopVocabSync();
+  try { VocabStore.connect(account?.uid); }
+  catch (error) {
+    console.error(error);
+    window.dispatchEvent(new CustomEvent("vocabsync", { detail: "error" }));
+    return;
+  }
+  if (!account) {
+    window.dispatchEvent(new CustomEvent("vocabsync", { detail: "local" }));
+    return;
+  }
+
+  const ref = collection(db, "users", account.uid, "vocabulary");
+  let active = true, remote = null, syncing = false, timer;
+  const status = value => window.dispatchEvent(new CustomEvent("vocabsync", { detail: value }));
+  const recordKey = (kind, id) => kind + "_" + id;
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(flush, 200);
+  }
+
+  async function flush() {
+    if (!active || !remote || syncing) return;
+    if (!navigator.onLine) return status("offline");
+    const pending = [];
+    for (const [kind, records] of Object.entries(VocabStore.syncRecords())) {
+      for (const [id, record] of Object.entries(records)) {
+        if (record.updatedAt > (remote[kind][id]?.updatedAt ?? -1)) pending.push({ kind, id, record });
+      }
+    }
+    if (!pending.length) return status("saved");
+    syncing = true;
+    status("saving");
+    try {
+      for (let offset = 0; active && offset < pending.length; offset += 100) {
+        const batch = pending.slice(offset, offset + 100);
+        const docs = batch.map(({ kind, id }) => doc(ref, recordKey(kind, id)));
+        const saved = await runTransaction(db, async transaction => {
+          const snapshots = await Promise.all(docs.map(item => transaction.get(item)));
+          return snapshots.map((snapshot, i) => {
+            const data = batch[i];
+            const stored = snapshot.data()?.record;
+            if (Number.isSafeInteger(stored?.updatedAt) && stored.updatedAt >= data.record.updatedAt) return stored;
+            transaction.set(docs[i], data);
+            return data.record;
+          });
+        });
+        if (!active) return;
+        const result = { entries: {}, reviews: {} };
+        batch.forEach(({ kind, id }, i) => { result[kind][id] = saved[i]; });
+        const accepted = VocabStore.applyRemote(result);
+        for (const [kind, records] of Object.entries(accepted)) {
+          for (const [id, record] of Object.entries(records)) {
+            if (record.updatedAt > (remote[kind][id]?.updatedAt ?? -1)) remote[kind][id] = record;
+          }
+        }
+      }
+      if (active) schedule();
+    } catch (error) {
+      if (active) { console.error(error); status(navigator.onLine ? "error" : "offline"); }
+    } finally { syncing = false; }
+  }
+
+  const changed = event => { if (event.detail === "local" || event.detail === "browser") schedule(); };
+  const offline = () => status("offline");
+  status(navigator.onLine ? "saving" : "offline");
+  const unsubscribe = onSnapshot(ref, { includeMetadataChanges: true }, snapshot => {
+    if (!active) return;
+    const next = { entries: Object.create(null), reviews: Object.create(null) };
+    for (const snapshotDoc of snapshot.docs) {
+      const { kind, id, record } = snapshotDoc.data();
+      if ((kind === "entries" || kind === "reviews") && snapshotDoc.id === recordKey(kind, id)) {
+        next[kind][id] = record;
+      }
+    }
+    try {
+      const accepted = VocabStore.applyRemote(next);
+      if (!snapshot.metadata.fromCache) { remote = accepted; schedule(); }
+    } catch (error) { console.error(error); status("error"); }
+  }, error => { console.error(error); status("error"); });
+  window.addEventListener("vocabchange", changed);
+  window.addEventListener("online", schedule);
+  window.addEventListener("offline", offline);
+  stopVocabSync = () => {
+    active = false;
+    unsubscribe();
+    clearTimeout(timer);
+    window.removeEventListener("vocabchange", changed);
+    window.removeEventListener("online", schedule);
+    window.removeEventListener("offline", offline);
+  };
+});
