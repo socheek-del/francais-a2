@@ -533,7 +533,7 @@ function setView(v) {
 }
 // Passer d'un mode à l'autre : garder le chapitre ouvert ; en quittant le vocabulaire, retirer son adresse.
 function switchView(v, prefix) {
-  if (location.hash === "#vocabulaire") {
+  if (location.hash === "#vocabulaire" || location.hash.startsWith("#ecoute")) {
     setView(v);
     location.hash = "";
     return;
@@ -549,12 +549,25 @@ document.getElementById("vRules").onclick = () => switchView("rules", "r");
 document.getElementById("vVoc").onclick = () => { if (location.hash === "#v") route(); else location.hash = "v" };
 
 document.getElementById("vCarnet").onclick = () => { location.hash = "vocabulaire" };
+document.getElementById("vListen").onclick = () => { if (!location.hash.startsWith("#ecoute")) location.hash = "ecoute" };
 
 function route() {
   parkRun();
   const carnet = location.hash === "#vocabulaire";
-  document.getElementById("grammarGrid").hidden = carnet;
+  const listen = location.hash.match(/^#ecoute(?:-(.+))?$/);
+  document.getElementById("grammarGrid").hidden = carnet || !!listen;
   document.getElementById("vCarnet").setAttribute("aria-pressed", String(carnet));
+  document.getElementById("vListen").setAttribute("aria-pressed", String(!!listen));
+  if (listen) {
+    document.body.classList.remove("in-topic");
+    for (const id of ["vEx", "vRules", "vVoc"]) document.getElementById(id).setAttribute("aria-pressed", "false");
+    Vocabulary.hide();
+    const wasHidden = document.getElementById("listen").hidden;
+    Listen.show(listen[1]);
+    if (wasHidden) window.scrollTo({ top: 0 });
+    return;
+  }
+  Listen.hide();
   if (carnet) {
     document.body.classList.remove("in-topic");
     for (const id of ["vEx", "vRules", "vVoc"]) document.getElementById(id).setAttribute("aria-pressed", "false");

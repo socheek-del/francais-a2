@@ -128,7 +128,7 @@ details.rule[open] summary::after { content: "Masquer" }
 .dots i.r { background: var(--ok) } .dots i.w { background: var(--bad) }
 .foot { display: flex; justify-content: flex-end }
 
-.viewtabs { display: inline-grid; grid-template-columns: repeat(3, auto); gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; align-self: flex-start }
+.viewtabs { display: inline-flex; flex-wrap: wrap; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; align-self: flex-start }
 .viewtabs button { border: 0; background: transparent; color: var(--muted); padding: 8px 18px; border-radius: 9px; font-weight: 700 }
 .viewtabs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink) }
 .search { padding: 6px 6px 2px }
@@ -295,9 +295,10 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
 .vmix-wrap { padding: 8px 0 4px; position: sticky; top: 0; z-index: 3; background: var(--surface) }
 .vmix { background: var(--sunk) }
 .grp-head.static { cursor: default; position: static }
-@media (max-width: 560px) { .rates { grid-template-columns: repeat(2, minmax(0, 1fr)) } .vnums { grid-template-columns: repeat(2, minmax(0, 1fr)) } .viewtabs button { padding: 8px 12px } }
+@media (max-width: 560px) { .rates { grid-template-columns: repeat(2, minmax(0, 1fr)) } .vnums { grid-template-columns: repeat(2, minmax(0, 1fr)) } .viewtabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none } .viewtabs button { padding: 8px 12px; white-space: nowrap; flex: none } }
 </style>
 <link rel="stylesheet" href="css/vocab.css?v=15">
+<link rel="stylesheet" href="css/listen.css?v=1">
 
 </head>
 <body>
@@ -327,6 +328,7 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
     <button id="vRules" aria-pressed="false">Règles</button>
     <button id="vVoc" aria-pressed="false">Vocabulaire</button>
     <button id="vCarnet" aria-pressed="false">Carnet de mots</button>
+    <button id="vListen" aria-pressed="false">Écoute</button>
   </div>
 
   <div class="grid" id="grammarGrid">
@@ -334,6 +336,7 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
     <main class="main" id="main"></main>
   </div>
   <main id="vocab" class="vocab" hidden></main>
+  <div id="listen" class="listen" hidden></div>
   <dialog class="voc-dialog" id="vocabDialog" aria-labelledby="vocDialogTitle"></dialog>
   <dialog class="confirm" id="confirmDlg" aria-labelledby="cfTitle">
     <form method="dialog">
@@ -355,7 +358,9 @@ a.ghost, a.primary { text-decoration: none; display: inline-block }
 <script src="js/vocab-seed.js?v=15"></script>
 <script src="js/vocab-store.js?v=15"></script>
 <script src="js/carnet.js?v=15"></script>
-<script src="js/app.js?v=15"></script>
+<script src="js/listen-data.js?v=1"></script>
+<script src="js/listen.js?v=1"></script>
+<script src="js/app.js?v=16"></script>
 <script type="module" src="js/sync.js?v=15"></script>
 </body>
 </html>

@@ -87,3 +87,18 @@ firebase deploy --only firestore:rules
 ### Sign-in helper files
 
 `__/auth/*` are Firebase's sign-in helper pages, copied from `https://grammaire-a1-a2.firebaseapp.com/__/auth/` (`handler` and `iframe` saved as `.html` so GitHub Pages serves them as pages). `__/firebase/init.json` holds the web config they read. With `authDomain: "fr.beanroti.com"`, sign-in never leaves the site, so browsers that block third-party storage (Safari, mobile) don't fail with "missing initial state". The Google OAuth client lists `https://fr.beanroti.com/__/auth/handler` as a redirect URI. Refresh the copies if the Firebase JS SDK gets a major upgrade.
+
+## Écoute
+
+The **Écoute** tab plays the 88 CD tracks of *Vocabulaire essentiel du français A1/A2*, grouped by lesson. Each track opens with its announcement (« Leçon 3, page 23. Observez. »), which sets the lesson, page and label. The transcript scrolls with the audio and highlights each word as it is spoken. Tap a line to replay it. Turn the transcript off with **Sous-titres** (or `C`) to listen first and read afterwards. Keys: Space plays and pauses, ← and → move 5 seconds. The app saves which tracks you finished, your playback speed and the subtitle setting in this browser (`listen.v1`).
+
+Audio and transcripts are in the Cloudflare R2 bucket `francais-a2-audio`, served from `https://audio-fr.beanroti.com` (`audio/NN.mp3`, `transcripts/NN.json`). The bucket's CORS rule allows `fr.beanroti.com` and `localhost:8765`. `js/listen-data.js` holds the lesson index.
+
+To rebuild the transcripts, use the scripts in `tools/listen`. They need `mlx-whisper`, `pypdf` and `ffmpeg`, and the `LISTEN_SRC` variable must point to the folder of `NN Piste NN.mp3` files.
+
+1. `transcribe.py` transcribes every track with Whisper large-v3-turbo and word timestamps.
+2. `clip.py` transcribes again, from the end of the announcement, the tracks where Whisper skipped the first 30 seconds.
+3. `build.py` splits the tracks into lines, applies `fixes.json` and writes `out/`.
+4. `align.py` compares each transcript with the book's own transcriptions.
+
+`fixes.json` holds the corrections checked against the book.
