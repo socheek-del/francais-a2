@@ -1,5 +1,6 @@
 // Écoute : the CD tracks of « Vocabulaire essentiel du français A1/A2 », grouped by lesson.
 // Audio and transcripts live in the Cloudflare R2 bucket behind LISTEN.base; the lesson index is in listen-data.js.
+// Listened tracks sync to the Google account through js/sync.js; speed and subtitles stay per device.
 // Transcript layout follows Apple Podcasts / Brink (current line bright, others dim, tap a line to seek)
 // and ElevenReader (word highlight, "back to current" pill when the reader scrolls away).
 (function () {
@@ -196,9 +197,17 @@
   function markDone() {
     if (!cur || S.done[cur.track.n]) return;
     S.done[cur.track.n] = 1; save();
-    const chip = $("lsMain").querySelector(`.ls-chip[data-n="${cur.track.n}"]`);
-    if (chip && !chip.querySelector(".ls-tick")) chip.insertAdjacentHTML("beforeend", `<span class="ls-tick" aria-label="écoutée">✓</span>`);
-    renderRail(cur.lesson.id);
+    if (window.onListenDone) window.onListenDone(cur.track.n);
+    showDone();
+  }
+  // Ticks on the track chips and lesson counts in the rail, after a local or synced change.
+  function showDone() {
+    if (!root || root.hidden) return;
+    $("lsMain").querySelectorAll(".ls-chip[data-n]").forEach(chip => {
+      if (S.done[chip.dataset.n] && !chip.querySelector(".ls-tick")) chip.insertAdjacentHTML("beforeend", `<span class="ls-tick" aria-label="écoutée">✓</span>`);
+    });
+    const sel = $("lsRail").querySelector('[aria-current="true"]');
+    renderRail(sel ? +sel.dataset.l : null);
   }
 
   const ICON = {
@@ -235,6 +244,14 @@
   function tick() { if (audio.paused) return; sync(); requestAnimationFrame(tick) }
 
   window.Listen = {
+    // Listened tracks for js/sync.js: users/{uid}/listen/progress holds { done: { "12": 1, ... } }.
+    // A track never goes back to unlistened, so syncing is a union of both sides.
+    done: () => ({ ...S.done }),
+    mergeDone(remote) {
+      let changed = false;
+      for (const n of Object.keys(remote || {})) if (remote[n] && !S.done[n]) { S.done[n] = 1; changed = true }
+      if (changed) { save(); showDone() }
+    },
     show(arg) {
       if (!root) init();
       root.hidden = false;

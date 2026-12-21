@@ -235,3 +235,19 @@ onAuthStateChanged(auth, account => {
     window.removeEventListener("offline", offline);
   };
 });
+
+// Écoute: listened tracks in users/{uid}/listen/progress as { done: { "<track>": 1 } }.
+// Writes use merge, so Firestore adds keys to the map and two devices never erase each other's tracks.
+let stopListenSync = () => {};
+onAuthStateChanged(auth, account => {
+  stopListenSync();
+  window.onListenDone = null;
+  if (!account || !window.Listen) return;
+  const ref = doc(db, "users", account.uid, "listen", "progress");
+  const write = done => setDoc(ref, { done, updatedAt: serverTimestamp() }, { merge: true })
+    .catch(e => { console.error(e); window.analyticsEvent && window.analyticsEvent("app_error", { message: String(e.code || e.message).slice(0, 100), source: "listen-sync" }) });
+  const local = Listen.done();
+  if (Object.keys(local).length) write(local);
+  window.onListenDone = n => write({ [n]: 1 });
+  stopListenSync = onSnapshot(ref, s => { if (s.exists()) Listen.mergeDone(s.data().done) }, e => console.error(e));
+});
