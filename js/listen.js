@@ -15,6 +15,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const pad = n => String(n).padStart(2, "0");
   const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + pad(t % 60) };
+  const DONE_AT = 0.9; // share of a track after which it counts as listened
   const RATES = [0.75, 0.9, 1, 1.25];
 
   const lessons = LISTEN.lessons;
@@ -261,6 +262,7 @@
     audio.addEventListener("loadedmetadata", sync);
     audio.addEventListener("play", () => { const b = $("lsPlay"); if (b) { b.innerHTML = ICON.pause; b.setAttribute("aria-label", "Pause") } tick() });
     audio.addEventListener("pause", () => { const b = $("lsPlay"); if (b) { b.innerHTML = ICON.play; b.setAttribute("aria-label", "Lecture") } });
+    audio.addEventListener("timeupdate", () => { if (!audio.paused && !audio.seeking && audio.currentTime >= audio.duration * DONE_AT) markDone() });
     audio.addEventListener("ended", markDone);
     window.addEventListener("scroll", () => { if (!root.hidden && pageScrolls()) userScrolled() }, { passive: true });
     document.addEventListener("keydown", e => {
