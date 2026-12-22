@@ -90,7 +90,18 @@ firebase deploy --only firestore:rules
 
 ## Écoute
 
-The **Écoute** tab plays the 88 CD tracks of *Vocabulaire essentiel du français A1/A2*, grouped by lesson. Each track opens with its announcement (« Leçon 3, page 23. Observez. »), which sets the lesson, page and label. The transcript scrolls with the audio and highlights each word as it is spoken. Tap a line to replay it. Turn the transcript off with **Sous-titres** (or `C`) to listen first and read afterwards. Turn on **EN** (or `E`) to show an English translation under each line; it is off by default. Keys: Space plays and pauses, ← and → move 5 seconds. A track counts as finished when playback reaches 90 % of its length. The app saves which tracks you finished, your playback speed and the subtitle and translation settings in this browser (`listen.v1`). After sign-in, finished tracks also sync to the account in `users/{uid}/listen/progress` (`done: { "<track>": 1 }`). Writes merge into that map, so two devices only ever add tracks. Speed, subtitles and translation stay per device.
+The **Écoute** tab plays the 88 CD tracks of *Vocabulaire essentiel du français A1/A2*, grouped by lesson. Each track opens with its announcement (« Leçon 3, page 23. Observez. »), which sets the lesson, page and label. The transcript scrolls with the audio and highlights each word as it is spoken. Tap a line to replay it. Turn the transcript off with **Sous-titres** (or `C`) to listen first and read afterwards. Turn on **EN** (or `E`) to show an English translation under each line; it is off by default. Keys: Space plays and pauses, ← and → move 5 seconds. A track counts as finished when playback reaches 90 % of its length. A sentence played alone, in the exercise or the favourites, never marks its track as finished.
+
+**S'exercer** hides random words in each sentence and asks you to type them. Facile hides 20 % of the words, Moyen 40 %, Difficile 60 % and Natif 100 %, with at least one word per sentence. A single word, with or without its article (« Le collège »), is always hidden completely, so tracks made only of single words have no level. Item letters and numbers (« A. », « 3. ») stay visible and are never checked. Case, apostrophes and hyphens don't count; a missing accent is accepted and pointed out. Each track keeps its best score per level, shown as four bars on the track; a level is mastered from 80 %. An unfinished exercise is lost on reload.
+
+The star beside a sentence adds it to **Phrases favorites**, at the top of the lesson list (`#ecoute-favoris`). Search there covers the French, the English, the lesson and the track, without accents.
+
+The app saves finished tracks, scores, favourites, speed, level and display settings in this browser (`listen.v1`). After sign-in, two documents sync to the account:
+
+- `users/{uid}/listen/progress`: `done: { "<track>": 1 }` and `best: { "<track>": { "<level 0-3>": <percent> } }`. The highest score wins.
+- `users/{uid}/listen/favourites`: `favs: { "<track>-<line>": { on, at, t, en, s, e } }`. The latest change wins; a removed favourite stays with `on: 0` so other devices remove it too.
+
+Favourites point to a line number, so a transcript rebuild that adds or removes lines shifts them. Speed, level, subtitles and translation stay per device.
 
 Audio and transcripts are in the Cloudflare R2 bucket `francais-a2-audio`, served from `https://audio-fr.beanroti.com` (`audio/NN.mp3`, `transcripts/NN.json`). The bucket's CORS rule allows `fr.beanroti.com` and `localhost:8765`. `js/listen-data.js` holds the lesson index.
 

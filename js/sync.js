@@ -236,18 +236,25 @@ onAuthStateChanged(auth, account => {
   };
 });
 
-// Écoute: listened tracks in users/{uid}/listen/progress as { done: { "<track>": 1 } }.
-// Writes use merge, so Firestore adds keys to the map and two devices never erase each other's tracks.
+// Écoute: users/{uid}/listen/progress holds listened tracks and best practice scores, listen/favourites the starred
+// sentences. Writes use merge, so two devices never erase each other's keys. Listen.merge keeps the best score and the
+// latest favourite change, and returns what the account still lacks.
 let stopListenSync = () => {};
 onAuthStateChanged(auth, account => {
   stopListenSync();
-  window.onListenDone = null;
+  stopListenSync = () => {};
+  window.onListenChange = null;
   if (!account || !window.Listen) return;
-  const ref = doc(db, "users", account.uid, "listen", "progress");
-  const write = done => setDoc(ref, { done, updatedAt: serverTimestamp() }, { merge: true })
-    .catch(e => { console.error(e); window.analyticsEvent && window.analyticsEvent("app_error", { message: String(e.code || e.message).slice(0, 100), source: "listen-sync" }) });
-  const local = Listen.done();
-  if (Object.keys(local).length) write(local);
-  window.onListenDone = n => write({ [n]: 1 });
-  stopListenSync = onSnapshot(ref, s => { if (s.exists()) Listen.mergeDone(s.data().done) }, e => console.error(e));
+  const refs = { progress: doc(db, "users", account.uid, "listen", "progress"), favourites: doc(db, "users", account.uid, "listen", "favourites") };
+  const failed = e => { console.error(e); window.analyticsEvent && window.analyticsEvent("app_error", { message: String(e.code || e.message).slice(0, 100), source: "listen-sync" }) };
+  const write = (name, data) => setDoc(refs[name], { ...data, updatedAt: serverTimestamp() }, { merge: true }).catch(failed);
+  window.onListenChange = part => write(part.favs ? "favourites" : "progress", part);
+  const watch = (name, keys) => onSnapshot(refs[name], { includeMetadataChanges: true }, s => {
+    const lacks = Listen.merge(s.data()), data = {};
+    if (!lacks || s.metadata.fromCache || s.metadata.hasPendingWrites) return; // compare with the server's copy only
+    for (const k of keys) if (lacks[k]) data[k] = lacks[k];
+    if (Object.keys(data).length) write(name, data);
+  }, failed);
+  const stops = [watch("progress", ["done", "best"]), watch("favourites", ["favs"])];
+  stopListenSync = () => stops.forEach(f => f());
 });
