@@ -1,6 +1,12 @@
 {
   "10": [["un nord", "Anne-Laure"]],
   "16": [["haut", "« O »"], ["Trois.", "3."]],
+  "21": [["de main", "demain"]],
+  "22": [["c 'est vacances", "ces vacances"]],
+  "67": [["Juppes", "Jupes"]],
   "69": [["trame", "tram"]],
+  "78": [["week -end à 7", "week-end à Sète"]],
+  "81": [["c 'est pourquoi", "c'est pour quoi"]],
+  "85": [["rend tournée", "rend en tournée"]],
   "drop_last": [66, 69]
 }
