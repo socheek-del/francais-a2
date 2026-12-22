@@ -81,6 +81,7 @@
         </div>
       </section>
       <section class="ls-script" id="lsScript" aria-label="Transcription" aria-live="off"></section>
+      <span class="ls-sr" id="lsCopied" role="status"></span>
       <button class="ls-follow" id="lsFollow" hidden>Revenir à la lecture</button>
       <p class="hint">Espace : lecture / pause · ← → : 5 secondes · C : sous-titres · touche une ligne pour la réécouter. Transcription automatique, vérifiée avec le livre.</p>`;
     $("lsBack").onclick = () => { location.hash = "ecoute" };
@@ -130,11 +131,26 @@
     if (state === null || !cues.length) { sc.innerHTML = `<div class="ls-empty"><span>Chargement de la transcription…</span></div>`; return }
     sc.innerHTML = cues.map((c, i) => `
       <p class="ls-line${c.h ? " decl" : ""}" data-i="${i}"><button class="ls-ts" tabindex="-1" aria-label="Écouter à ${fmt(c.s)}">${fmt(c.s)}</button><span class="ls-tx">${
-        c.w && c.w.length ? c.w.map((w, j) => `<span class="w" data-j="${j}">${esc(w[2])}</span>`).join("") : esc(c.t)}</span></p>`).join("");
+        c.w && c.w.length ? c.w.map((w, j) => `<span class="w" data-j="${j}">${esc(w[2])}</span>`).join("") : esc(c.t)}</span><button class="ls-copy" aria-label="Copier la phrase" title="Copier">${ICON.copy}</button></p>`).join("");
     sc.querySelectorAll(".ls-line").forEach(p => p.onclick = () => {
       const c = cues[+p.dataset.i]; audio.currentTime = c.s + 0.01; follow = true; $("lsFollow").hidden = true; audio.play().catch(() => {});
     });
+    sc.querySelectorAll(".ls-copy").forEach(b => b.onclick = e => {
+      e.stopPropagation(); // the line itself seeks and plays
+      copyLine(b, cues[+b.parentNode.dataset.i].t);
+    });
     active = -1; activeW = -1; sync();
+  }
+
+  async function copyLine(b, text) {
+    let ok = true;
+    try { await navigator.clipboard.writeText(text) } catch { ok = false }
+    b.innerHTML = ok ? ICON.check : ICON.fail;
+    b.classList.remove("ok", "bad"); b.classList.add(ok ? "ok" : "bad");
+    b.title = ok ? "Copié" : "Copie impossible";
+    const st = $("lsCopied"); if (st) st.textContent = b.title;
+    clearTimeout(b._t);
+    b._t = setTimeout(() => { b.innerHTML = ICON.copy; b.classList.remove("ok", "bad"); b.title = "Copier"; if (st) st.textContent = "" }, 1500);
   }
 
   function sync() {
@@ -211,6 +227,9 @@
   }
 
   const ICON = {
+    copy: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10.5 9h8A1.5 1.5 0 0 1 20 10.5v8a1.5 1.5 0 0 1-1.5 1.5h-8A1.5 1.5 0 0 1 9 18.5v-8A1.5 1.5 0 0 1 10.5 9ZM5.5 15A1.5 1.5 0 0 1 4 13.5v-8A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5"/></svg>`,
+    check: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></svg>`,
+    fail: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>`,
     play: `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>`,
     pause: `<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2" fill="currentColor"/></svg>`,
     back: `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/><text x="12" y="15.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="currentColor" font-family="sans-serif">5</text></svg>`,

@@ -26,13 +26,24 @@
 .ls-cc[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent) }
 
 .ls-script { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 10px; max-height: min(56vh, 520px); overflow-y: auto; overscroll-behavior: contain; scroll-behavior: auto }
-.ls-line { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 4px; margin: 0; padding: 7px 10px; border-radius: 10px; cursor: pointer; font-size: 1.15rem; line-height: 1.5; color: var(--muted); transition: color .15s, background .15s }
+.ls-line { display: grid; grid-template-columns: 3.4em minmax(0, 1fr) auto; gap: 4px; margin: 0; padding: 7px 10px; border-radius: 10px; cursor: pointer; font-size: 1.15rem; line-height: 1.5; color: var(--muted); transition: color .15s, background .15s }
 .ls-line:hover { background: var(--sunk) }
 .ls-line.past { color: color-mix(in srgb, var(--fg) 62%, transparent) }
 .ls-line.on { color: var(--fg); background: var(--accent-soft) }
 .ls-line.decl { font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em }
 .ls-line.decl .ls-tx { color: var(--accent) }
 .ls-ts { border: 0; background: none; padding: 3px 0 0; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; text-align: left; align-self: start }
+/* Copy: always visible on touch, revealed by line hover or keyboard focus with a mouse. Negative margins keep the line height. */
+.ls-copy { width: 44px; min-height: 44px; margin: -7px -10px -7px 0; display: grid; place-items: center; border: 0; background: none; border-radius: 10px; color: var(--muted); cursor: pointer }
+.ls-copy.ok { color: var(--ok) }
+.ls-copy.bad { color: var(--bad) }
+@media (hover: hover) and (pointer: fine) {
+  .ls-copy { width: 32px; min-height: 32px; margin: -2px 0; align-self: start; opacity: 0; transition: opacity .15s }
+  .ls-line:hover .ls-copy, .ls-copy:focus-visible, .ls-copy.ok, .ls-copy.bad { opacity: 1 }
+  .ls-copy:hover { background: color-mix(in srgb, var(--fg) 10%, transparent) }
+  .ls-copy:hover:not(.ok, .bad) { color: var(--accent) }
+}
+.ls-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .ls-line .w { border-radius: 3px; transition: color .1s }
 .ls-line.on .w { color: color-mix(in srgb, var(--fg) 55%, transparent) }
 .ls-line.on .w.on { color: var(--fg) }
@@ -49,6 +60,6 @@
   .ls-grid .back { display: inline-block }
   .ls-player { padding: 14px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; border-radius: 0 0 16px 16px; margin-inline: -16px; border-top: 0 }
   .ls-script { max-height: none; overflow: visible; padding: 8px 4px }
-  .ls-line { font-size: 1.08rem; grid-template-columns: 3em minmax(0, 1fr) }
+  .ls-line { font-size: 1.08rem; grid-template-columns: 3em minmax(0, 1fr) auto }
 }
-@media (prefers-reduced-motion: reduce) { .ls-line, .ls-line .w { transition: none } }
+@media (prefers-reduced-motion: reduce) { .ls-line, .ls-line .w, .ls-copy { transition: none } }
