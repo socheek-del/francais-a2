@@ -1,5 +1,6 @@
 """raw/NN.json (Whisper) -> out/transcripts/NN.json (cues) + listen-data.js (lesson index)."""
 import glob, json, os, re, subprocess, sys
+from english import attach
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.environ["LISTEN_SRC"]  # folder with the CD tracks "NN Piste NN.mp3"
@@ -93,6 +94,7 @@ def build(n):
         cues.pop()
     if n in FIX.get("drop_last", []) and len(cues) > 2:
         cues.pop()
+    attach(n, cues)
     json.dump({"n": n, "cues": cues}, open(os.path.join(OUT, f"{n:02d}.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     return meta, cues
 

@@ -1,0 +1,890 @@
+{
+ "01": [
+  "Essential French vocabulary.",
+  "A book by Gaël Crépieux, Lucie Menzdorf-Pouilly and Caroline Sperandio.",
+  "Éditions Didier, 2016."
+ ],
+ "02": [
+  "Right, the registration form. Your last name, please?",
+  "",
+  "Your first name? Pablo.",
+  "Your address?",
+  "It's 9 Rue de la Poste, in Grenoble.",
+  "Are you Italian, Chiara?",
+  "Yes, Mathieu. I was born in Italy, but I live here, in Grenoble.",
+  "And are you here with your husband?",
+  "No, I'm not married. I'm single."
+ ],
+ "03": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "04": [
+  "My name is Marie Berthier.",
+  "",
+  "My date of birth is 15 April 1990.",
+  "I was born in Marseille. I'm French."
+ ],
+ "05": [
+  "I have my driving licence.",
+  "Your papers, please.",
+  "My identity card is valid until 2022.",
+  "My identity card number is 070775200315.",
+  "It's for a passport.",
+  "",
+  "A signature, please.",
+  "",
+  "You can sign there.",
+  "",
+  "Do you have some ID?"
+ ],
+ "06": [
+  "And your sister Sophie, is she well?",
+  "Yes, she's planning her wedding. She's getting married in July.",
+  "Oh, great! Congratulations to your sister and her future husband.",
+  "And you, how's your family?",
+  "Good, the children are doing well.",
+  "Tomorrow they're going on holiday to my parents' with their cousins.",
+  "Alex, can you see your brother?",
+  "Yes, he's over there!",
+  "Antoine! Antoine!"
+ ],
+ "07": [
+  "I love my uncle.",
+  "I'm on holiday with my cousin.",
+  "I get on well with my mother-in-law.",
+  "My grandfather has a farm.",
+  "My daughter is going to university next year.",
+  "I'd like to see my grandson more often.",
+  "My nephew is studying history and geography.",
+  "I've invited my parents to dinner next Saturday."
+ ],
+ "08": [
+  "Mum, look!",
+  "Come on Grandpa, let's play!",
+  "What are you doing, Auntie?",
+  "Where are you, Dad?",
+  "I'm coming with you, Uncle!",
+  "",
+  "Goodbye, Grandma!",
+  "See you soon!"
+ ],
+ "09": [
+  "Long live the bride and groom!",
+  "I love him/her.",
+  "We don't need to get married, we're fine as we are.",
+  "It's over, I'm leaving.",
+  "This is the third time I'm getting married. I hope it's the last.",
+  "We've been going out together for three years already.",
+  "See you next Monday at the lawyer's to sign the papers."
+ ],
+ "10": [
+  "Now, take a nice deep breath.",
+  "Doctor, I think I'm ill. When I see Anne-Laure, my stomach hurts and I feel very hot.",
+  "When I smell her perfume, my heart beats very fast, my legs go weak and I can't hear anything.",
+  "I've stopped eating, I've stopped drinking. Is it serious, Doctor?",
+  "Not at all, you're in good health.",
+  "You're just in love."
+ ],
+ "11": [
+  "Ow, ow, ow, I have a headache.",
+  "You're making too much noise. Can't you speak more quietly?",
+  "Oh, my stomach really hurts.",
+  "Your eyesight isn't very good. Wear these glasses.",
+  "",
+  "Mmm, that smells good! What are we eating?",
+  "",
+  "It's really too hot!"
+ ],
+ "12": [
+  "My legs really hurt.",
+  "I'm a bit ill. I can't smell anything.",
+  "I can't eat. I have toothache.",
+  "",
+  "This fish smells really bad.",
+  "",
+  "Your music is too loud, it's too noisy.",
+  "",
+  "You don't need glasses, you can see very well."
+ ],
+ "13": [
+  "Oh dear! What's wrong, Hélène?",
+  "Well, I don't know. I think I'm ill.",
+  "Where does it hurt?",
+  "My back hurts. And I'm always cold, too.",
+  "And at night? Do you sleep well?",
+  "Meh! Not really at night. I think about my work.",
+  "Oh dear! Are you stressed? You need to rest, and take some vitamins.",
+  "Do you think so?",
+  "Yes!",
+  "And don't go to work tomorrow. Get some rest.",
+  "All right, fine. I'll do that. Thanks for your advice."
+ ],
+ "14": [
+  "So, what does he look like? Can you describe him, madam?",
+  "He has black hair, a small moustache and he's a bit overweight.",
+  "He's wearing a blue jacket and black trousers.",
+  "And how tall is he?",
+  "Oh, he's not very tall. He's 1.70 m.",
+  "You know, officer, my husband doesn't much like department stores, and he walks slowly.",
+  "No problem, we'll look for your husband. He may still be in the store."
+ ],
+ "15": [
+  "I don't wear glasses. I have good eyesight.",
+  "She's tall. She's 1.75 m.",
+  "He's a bit thin. He'd like to put on a little weight.",
+  "He has big ears, a long nose, a big mouth and big teeth.",
+  "Your suitcase weighs 30 kilos. It's too heavy, sir.",
+  "The lion is very fast. It can run at 80 kilometres per hour.",
+  "Thank you."
+ ],
+ "16": [
+  "This person has a round head, like an \"O\". Their hair is short and black. They don't wear glasses because they have good eyesight. Their nose is long and their mouth is small.",
+  "As their hair is short, you can see their small ears.",
+  "Finally, their cheeks are red.",
+  "This person has a round head, like an \"O\".",
+  "Their hair is short and blond.",
+  "Their eyesight isn't good and they wear glasses.",
+  "Their nose is small, and so is their mouth.",
+  "They have small ears. Finally, their cheeks are red.",
+  "This person has a round head, like an \"O\". Their hair is short and brown.",
+  "They don't have glasses.",
+  "Their nose is small, but they have a big mouth.",
+  "They have small ears and their cheeks are light orange.",
+  "This person has a long face. Their hair is long and black. They don't wear glasses because they have good eyesight.",
+  "Their nose and mouth are small.",
+  "You can't see their ears. Finally, their cheeks are red."
+ ],
+ "17": [
+  "Oh, let me see, Sébastien! Is that your class photo?",
+  "Yes, Emma, that's my friend Pierrick. He looks serious in the photo, but above all he's really nice. He likes talking.",
+  "It's true, he looks nice. And that girl next to you, who's she?",
+  "Oh, her? That's Mathilde. She's top of the class.",
+  "She's clever, but doesn't smile much and isn't nice.",
+  "And him, who's he? He looks funny.",
+  "That's Louis. He's always cheerful. He loves to laugh.",
+  "You look happy in the photo."
+ ],
+ "18": [
+  "What's wrong?",
+  "I'm afraid of dogs. They're sometimes dangerous.",
+  "What's going on, Margot? Why are you crying?",
+  "I'm sad. My dog is ill.",
+  "Oh dear!",
+  "Well, Sophie, don't you look serious! Are you going to a wedding?",
+  "No, I have a job interview this afternoon. I'm a bit scared.",
+  "Don't worry, it'll be fine. Good luck.",
+  "I'm very pleased with my daughter. She's top of her class.",
+  "Wow, that's great! She must be very clever."
+ ],
+ "19": [
+  "Well, I'm looking for a man who likes to laugh. I'm 37 and I'm looking for someone a bit older than me.",
+  "So, I'm 49 and I like discussing serious things. I'm mainly looking for a nice man, a bit older than me, with whom I can talk about science.",
+  "Well, I don't really like going out. I prefer watching films. So I'm looking for a fairly quiet woman who likes staying at home. Oh, I forgot. I also like eating good home cooking.",
+  "I'm looking for someone young and serious. As I'm sporty, it's important that she likes doing sport."
+ ],
+ "20": [
+  "So, what's wrong, Mrs Simon?",
+  "I've been ill since yesterday. I'm tired, and my legs and back hurt.",
+  "And I'm coughing a bit, too.",
+  "Right, I'm going to examine you. Take a nice deep breath. Do you have a fever?",
+  "Yes, my head is burning. My temperature is 39 degrees.",
+  "Is it serious, Doctor?",
+  "I think you have the flu. You must stay at home for three days and look after yourself."
+ ],
+ "21": [
+  "Doctor, quick! Hurry! We have someone seriously injured. We need to operate right away.",
+  "Good, the baby is healthy. But be careful, stay lying down this week, all right? You need to rest.",
+  "Open your mouth wide.",
+  "Does it hurt?",
+  "I'm sorry, sir, but you can't eat this evening, because you have your operation tomorrow. Do you remember? Right, good night!",
+  "Your leg is broken, sir. We have to operate.",
+  "Right, you need to go to the hospital to have X-rays of your stomach."
+ ],
+ "22": [
+  "Hello? Is that you, Luc?",
+  "Hi Sophie! So, that holiday in the mountains, was it good?",
+  "It went badly.",
+  "It went badly? Why?",
+  "Yes, we went skiing, but I fell and broke my arm.",
+  "What? You have a broken arm? Is it getting better?",
+  "No, I got back from the hospital yesterday. It still hurts.",
+  "Oh dear! Are you ill as well?",
+  "Yeah, I have a bad cold. I have a sore throat and a fever.",
+  "Oh, you poor thing! Well, look after yourself.",
+  "Thanks, Luc. See you soon.",
+  "Yes, see you soon."
+ ],
+ "23": [
+  "Hello sir, can I help you?",
+  "Yes, I've just come from the doctor's. Here's my prescription.",
+  "Thank you.",
+  "So, a box of antibiotics, two tubes of aspirin, a bottle of syrup for a sore throat and some nasal spray.",
+  "Oh dear, you've got a bad cold!",
+  "Yeah, that's right.",
+  "Do you have health insurance, sir?",
+  "Yes, here you are, here's my health insurance card.",
+  "Thank you, that's €3.50, please.",
+  "ATISHOO!"
+ ],
+ "24": [
+  "Do you have health insurance?",
+  "You need a prescription for this medicine.",
+  "It's 23 euros for the doctor's appointment.",
+  "You need to have a blood test.",
+  "Do you want a medical certificate?",
+  "I've received the results of my medical check-up."
+ ],
+ "25": [
+  "Hello, Doctor.",
+  "Hello, Mrs Legrand.",
+  "Please, have a seat.",
+  "So, I've received the results of your blood test.",
+  "Oh? And?",
+  "Well, it's not very good. You have too much sugar in your blood.",
+  "Really?",
+  "Yes, and you also need to watch your weight.",
+  "Do you do any sport?",
+  "Er, well... no.",
+  "I don't really like it.",
+  "Yes, but you need to move more, Mrs Legrand. It's important for your heart.",
+  "Do you live far from your work?",
+  "No, about two kilometres away.",
+  "Perfect! Then start by walking to work, and then from work back home.",
+  "That's two trips a day.",
+  "Really? Four kilometres a day?",
+  "Yes. And at the weekend, run for at least half an hour on Saturday and Sunday.",
+  "Oh dear! All right, very well, Doctor.",
+  "Come on, you can do it! Let's make an appointment in a month for another check-up, all right?",
+  "Agreed."
+ ],
+ "26": [
+  "That's it, it's back to school.",
+  "Yes, the holidays are over.",
+  "And are you still at Jean Moulin middle school?",
+  "No, I go to high school now.",
+  "Time flies!",
+  "It's true, my son is already at university.",
+  "What's he studying?",
+  "Literature, he's always loved reading."
+ ],
+ "27": [
+  "The canteen.",
+  "Middle school.",
+  "A lecture hall.",
+  "The university canteen.",
+  "The playground.",
+  "School."
+ ],
+ "28": [
+  "You'll have an exam next week.",
+  "I got an excellent mark. 19 out of 20.",
+  "I always do my homework.",
+  "I've been at university for two years.",
+  "It's break time, you can go and play.",
+  "You need to work more regularly.",
+  "I got another bad mark."
+ ],
+ "29": [
+  "Laurent, do you recognise me? Natacha Dumoulin, we studied together.",
+  "Oh, yes! How are you?",
+  "Good, I have a small business. It's going well. And you, what do you do?",
+  "I work in a bank. It's an interesting job.",
+  "And are you married? Do you have children?"
+ ],
+ "30": [
+  "My car has a problem. I have to go to the mechanic.",
+  "The boss gave his employees a present for Christmas.",
+  "She wants to change jobs. She doesn't like her work.",
+  "He's asking a sales assistant the price.",
+  "He works in a bank.",
+  "She's explaining the work to be done to her new colleague."
+ ],
+ "31": [
+  "Excuse me, it's for a survey on French people's leisure activities.",
+  "Yes.",
+  "Well, what do you do in your free time?",
+  "In my free time, I paint in a painting club.",
+  "Oh, and I go to exhibitions.",
+  "Painting, going to exhibitions.",
+  "Very good, thank you, madam.",
+  "And you, sir, what do you do in your free time?",
+  "Oh, I love going out.",
+  "I like going for walks in the countryside.",
+  "But I also like cooking.",
+  "I'll note down going out, walking in the countryside and cooking.",
+  "Perfect! Thank you!"
+ ],
+ "32": [
+  "Do you want to go for a bike ride this afternoon?",
+  "Yes, good idea! I love cycling!",
+  "Are you coming to the club with us on Saturday?",
+  "Great! I love partying in nightclubs!",
+  "Shall we play draughts this afternoon?",
+  "Oh no, thanks. I hate board games.",
+  "Do you want to come to the Musée d'Orsay on Sunday?",
+  "Why not. I like seeing painting exhibitions."
+ ],
+ "33": [
+  "Hello, I'd like some information. I want to go out on Saturday evening and I'd like to know what cultural activities there are.",
+  "Well, there's a play, Rhinoceros by Ionesco, at the Petit Théâtre.",
+  "It's not bad, but I already know it. Isn't there a concert?",
+  "Yes, at the concert hall, you can go and listen to a jazz concert from 8 p.m.",
+  "I don't really like jazz.",
+  "What films came out this week?",
+  "I'm sorry, sir, but the cinema is closed for two weeks.",
+  "They're doing building work.",
+  "But why don't you go to the circus?",
+  "The Roscoff circus is in town on Saturday and Sunday.",
+  "Well, why not? Can I book seats here?"
+ ],
+ "34": [
+  "Shall we meet this afternoon at the book fair?",
+  "Shall we go and see a film on Saturday evening?",
+  "The museum is open on Sundays.",
+  "The play starts at 8 p.m.",
+  "Have you booked the seats for the show?",
+  "Can we go and see a painting exhibition at the museum?"
+ ],
+ "35": [
+  "Hello, Estelle?",
+  "Hi Max! So, you're still up for going out on Saturday evening, I hope?",
+  "Yes, yes, why?",
+  "Well, I've booked two tickets for the concert.",
+  "Oh yes, great!",
+  "Yes.",
+  "Hey, the concert hall doesn't open before 7:30.",
+  "What shall we do for dinner? Shall we go for a pizza first?",
+  "Yes, good idea.",
+  "OK, so shall we meet around quarter to seven outside the Italian restaurant on the square?",
+  "That works. See you outside the restaurant. I'll phone you when I arrive."
+ ],
+ "36": [
+  "I'd like to sign my daughter up for a sports activity after school. What do you offer?",
+  "She can do ballet every Monday at 6 p.m.",
+  "Oh, she doesn't really like dancing, you know.",
+  "She can play badminton or table tennis. It's on Wednesdays and Fridays, from 5 to 7 p.m.",
+  "It's 20 euros a month and you need to bring a racket.",
+  "That's perfect!"
+ ],
+ "37": [
+  "This boxer is strong. He's the French champion.",
+  "This team is good. It always wins.",
+  "This swimmer is very fast. He finished first.",
+  "Paris lost the match against Monaco.",
+  "The French boat won the race."
+ ],
+ "38": [
+  "It's nearly time for the Summer Olympics.",
+  "So Thierry, what are France's chances?",
+  "That's a difficult question, Natacha.",
+  "The French are excellent at running.",
+  "I think they can win the 4 × 100 metres.",
+  "Oh yes, that's possible, you're right.",
+  "And what do you think of the football team?",
+  "Ah, they play well, but in my opinion it's hard to win a match against Germany or Brazil.",
+  "No, in my opinion, they won't be champions.",
+  "Oh, you're harsh, Thierry.",
+  "So, in which other sports do you think the French can win medals?",
+  "In swimming, of course.",
+  "Our national champion swims the 100 metres very fast.",
+  "And in tennis, too.",
+  "The French team hasn't lost for a year."
+ ],
+ "39": [
+  "So here you have a large bedroom. It's just right for a double bed.",
+  "Oh yes.",
+  "And there you have the living room. It's very bright.",
+  "Oh yes, there's a lot of light.",
+  "But tell me, isn't it noisy?",
+  "No, the street is quiet and you're on the fourth floor.",
+  "Yes, that's true.",
+  "And there, is that the kitchen?",
+  "Yes, that's right.",
+  "There, that's everything. So, what do you think of the flat?",
+  "It's very nice."
+ ],
+ "40": [
+  "I live in a small house with a garden.",
+  "My flat is on the ground floor.",
+  "There's no lift in my building.",
+  "The washing machine is in the bathroom."
+ ],
+ "41": [
+  "Yes, hello Mr Duval. Following your request by email, I've found a 70-square-metre flat, very well located, a 10-minute walk from the city centre.",
+  "So, there are three rooms: two bedrooms and a large living room.",
+  "The rooms aren't furnished, but the kitchen has a fridge and an electric cooker.",
+  "The heating is electric, too.",
+  "And... Oh yes, no problem for your car, there's a car park.",
+  "Call me to arrange a viewing this week. Thank you, goodbye."
+ ],
+ "42": [
+  "Shall we go to bed, darling? I'm tired.",
+  "What time do you get up tomorrow?",
+  "At 7. Shall we have breakfast together?",
+  "Yes.",
+  "What time do you start tomorrow?",
+  "Tomorrow's Wednesday. I'm looking after the children."
+ ],
+ "43": [
+  "He didn't clean the kitchen properly. It's still dirty.",
+  "Where's the sponge? I'd like to clean the table.",
+  "Vacuum your bedroom.",
+  "I've done the housework. My house is clean.",
+  "I'm going to sweep the kitchen.",
+  "Aurélie does her laundry once a week."
+ ],
+ "44": [
+  "During the week, Dana gets up every morning at quarter to seven.",
+  "She has breakfast.",
+  "She drinks a coffee and eats slices of bread and butter.",
+  "She listens to the radio.",
+  "She gets ready and leaves for university.",
+  "Dana starts at 8:30.",
+  "She's a student.",
+  "At noon, she has lunch with her friends on campus.",
+  "After classes, she goes home and makes dinner.",
+  "She has dinner, then she watches TV.",
+  "She usually goes to bed around 11 o'clock."
+ ],
+ "45": [
+  "Which values are important to you?",
+  "Tolerance. Racism is a very serious problem.",
+  "For me, it's equality. Men and women must have the same rights.",
+  "There are many important values. Solidarity, for example. We must help others."
+ ],
+ "46": [
+  "Election.",
+  "Citizen.",
+  "Politics.",
+  "Democracy.",
+  "Mayor.",
+  "Candidate."
+ ],
+ "47": [
+  "For me, equality is the most important value.",
+  "Today, there's a lot of solidarity between people.",
+  "We must respect the law.",
+  "Citizens know their rights well.",
+  "I think tolerance is a very fine value.",
+  "Many people fight against racism."
+ ],
+ "48": [
+  "Today, on our programme, we're listening to the story of Marius, who is telling us about his working life.",
+  "I started out working in industry.",
+  "I worked for a big company, in production.",
+  "But then came the economic crisis and I lost my job.",
+  "The employees went on strike, but that didn't change anything.",
+  "The company closed and I found myself unemployed for a year.",
+  "I then thought about working in farming or in retail.",
+  "But the country's economy was doing badly, so I decided to work in the public sector.",
+  "Because in the public sector, you have job security.",
+  "It isn't possible to lose your job.",
+  "Today, I work in public administration and I'm very satisfied.",
+  "I'm very satisfied."
+ ],
+ "49": [
+  "That film was really good.",
+  "Yes, very interesting.",
+  "How are you getting home? By metro?",
+  "No, I came by bike today.",
+  "And you?",
+  "I came by car.",
+  "Hasn't your car broken down?",
+  "It's been repaired.",
+  "Where did you park?",
+  "I parked in the cinema car park."
+ ],
+ "50": [
+  "Go left.",
+  "Go straight on.",
+  "The crossroads.",
+  "The street.",
+  "Go right.",
+  "",
+  "Turn left.",
+  "",
+  "Continue straight on.",
+  "",
+  "Turn right."
+ ],
+ "51": [
+  "A ticket office.",
+  "A return ticket.",
+  "Information.",
+  "Departure.",
+  "Arrival.",
+  "Timetable."
+ ],
+ "52": [
+  "What are you doing during the holidays?",
+  "I think I'm going to go to La Rochelle to stay with friends.",
+  "Do you want to come with me?",
+  "Oh, I don't know. Are you going by train?",
+  "Yes, I've booked my ticket for Friday at 3:17 p.m.",
+  "Oh, is it a direct train?",
+  "No, there's a change at Poitiers.",
+  "So are you coming?",
+  "Well yes, why not? When are you coming back?",
+  "There's a train at 3:10 p.m. on Saturday the 13th, not expensive.",
+  "Or else at 4:10 p.m. on Sunday the 14th.",
+  "Oh, I'd rather come back on Saturday.",
+  "OK, I'll book the return for Saturday the 13th then.",
+  "Great!"
+ ],
+ "53": [
+  "Hello, I've booked a room in the name of Drevet.",
+  "Yes.",
+  "Here's your key, madam.",
+  "Will you be having breakfast?",
+  "Yes, thank you.",
+  "Hello, I'd like a room for tonight, please.",
+  "Have you booked?",
+  "No.",
+  "Sorry, sir, we're full."
+ ],
+ "54": [
+  "Guide.",
+  "Trip.",
+  "Museum.",
+  "To visit.",
+  "Tourist.",
+  "Tourism.",
+  "To see."
+ ],
+ "55": [
+  "My plane leaves at 6 p.m.",
+  "I'm waiting for you at the bus station.",
+  "I'm taking the bus to go to Prague.",
+  "Meet at the airport at 8 a.m.",
+  "Do you know where the port of Marseille is?",
+  "The railway station isn't far from the city centre."
+ ],
+ "56": [
+  "So Gabriel, what did you do during the holidays?",
+  "I went abroad. I had a really lovely trip.",
+  "Oh yes? Where did you go?",
+  "To Montreal. It was great.",
+  "Tell me! What did you do?",
+  "I walked around the city a lot and saw lots of monuments.",
+  "And did you eat well?",
+  "Oh yes, you can eat good food, and cheaply too.",
+  "And did you visit any museums?",
+  "Yes, I loved the museums.",
+  "Especially the museum of contemporary art.",
+  "The guide was great, he gave us some very interesting explanations.",
+  "Weren't there too many tourists?",
+  "Well, it was fine, at that time of year it's fairly quiet."
+ ],
+ "57": [
+  "What are you going to have, Julie?",
+  "I think I'm going to have the chicken salad. And you, Marie?",
+  "Oh, no meat for me. I'm a vegetarian. I think I'm going to have the tomato salad.",
+  "But I hope there's no onion. I don't like it.",
+  "And would you like a drink?",
+  "Yes, a small bottle of water, please."
+ ],
+ "58": [
+  "Tonight, we're having pasta.",
+  "To make a cake, you need 200 grams of flour.",
+  "Do you have cereal for breakfast?",
+  "A baguette, please.",
+  "Oh, you forgot to buy the lentils!",
+  "Yesterday, I made rice."
+ ],
+ "59": [
+  "What are we eating tonight?",
+  "I don't know. Shall we make a plate of cheese and cold meats?",
+  "Oh no, not again! We already had that the day before yesterday. I'd like to eat more healthily.",
+  "OK, OK. We could make salmon, then?",
+  "I don't feel like it.",
+  "I already had fish at lunchtime.",
+  "Well, I don't know. I'll order a seafood platter, if you like.",
+  "But you know very well that I hate that!",
+  "Oh yes, that's true. But you're so fussy!",
+  "Right, OK. Meat, then? Beef?",
+  "Er... Yes, but I prefer chicken.",
+  "OK. I'm cooking. You look really tired. Get some rest.",
+  "Thanks."
+ ],
+ "60": [
+  "You see, we put the knife to the right of the plate, the fork to the left and the teaspoon in front of the plate.",
+  "The glass goes here, and the napkin.",
+  "Today, the dish of the day is fish.",
+  "Salmon and mashed potatoes.",
+  "And for dessert, chocolate mousse, like every Thursday?"
+ ],
+ "61": [
+  "Do you like mashed potatoes?",
+  "I had a good couscous for lunch.",
+  "Fish is good.",
+  "Do you prefer a Neapolitan pizza or a margherita?",
+  "I don't like vegetable soup.",
+  "",
+  "Are you having a pancake with sugar?"
+ ],
+ "62": [
+  "Have you decided?",
+  "Yes, I'm going to have a set menu.",
+  "And the dish of the day for me.",
+  "OK, for the set menu, what will you have as a starter?",
+  "The salad.",
+  "And then?",
+  "The fish.",
+  "And for dessert?",
+  "A fruit salad.",
+  "Madam, will you have a dessert as well?",
+  "In the fruit salad, is the fruit fresh?",
+  "No, madam.",
+  "Then nothing for me, thank you.",
+  "And to drink?",
+  "A glass of wine and a jug of water, please."
+ ],
+ "63": [
+  "Hi Benoît, are you going to the market?",
+  "Oh, hi Clément. Yes, I prefer it because grocery shops are more expensive and supermarkets are too far away. And you?",
+  "I've finished my shopping. I'm going to buy some bread at the bakery.",
+  "OK, have a good day and see you tomorrow."
+ ],
+ "64": [
+  "I'm going to the supermarket.",
+  "He's buying bread at the bakery.",
+  "It's a big shopping centre.",
+  "We have to go to the chemist's.",
+  "There are lots of shops in my street.",
+  "",
+  "Is there a grocery shop near you?"
+ ],
+ "65": [
+  "Hello, sir. Can I help you?",
+  "Yes. I'd like to exchange this mobile phone.",
+  "I bought it last week, but it doesn't work.",
+  "Is that possible?",
+  "Of course, sir. Do you have the receipt?",
+  "Yes, here you are.",
+  "Thank you.",
+  "And do you need anything else?",
+  "Maybe I'll get some earphones, too.",
+  "How much are the white ones?",
+  "30 euros.",
+  "That's a bit expensive. I'd rather wait for the sales.",
+  "As you wish.",
+  "Here's the phone.",
+  "Thank you very much.",
+  "Thank you. Have a good day."
+ ],
+ "66": [
+  "Oh wow, I love her skirt!",
+  "Yes, it's nice, but I don't really like the colour.",
+  "But the handbag is really beautiful.",
+  "Yes, the leather is gorgeous!",
+  "Look at the red coat, I'd like the same one.",
+  "Yes, and with the little red belt, it's really pretty."
+ ],
+ "67": [
+  "T-shirt.",
+  "Shoes.",
+  "Knickers.",
+  "Jeans.",
+  "Clothes.",
+  "Skirts."
+ ],
+ "68": [
+  "Hello, I'd like to try on this skirt, please.",
+  "In blue or red?",
+  "In red.",
+  "What size do you need?",
+  "A 40.",
+  "Does it fit?",
+  "No, it's too small.",
+  "Can I have the next size up?",
+  "Of course. Here you are.",
+  "Thank you.",
+  "Does it fit?",
+  "Yes, yes. This one's perfect.",
+  "Very good. Do you need anything else?",
+  "Yes, I'd like a T-shirt that goes with it.",
+  "There's this one in a 40.",
+  "Oh, sorry. We don't have any more in white.",
+  "We have it in a 44, but that will be too big for you.",
+  "But we have it in black or grey.",
+  "Oh, I'll try it in grey. I don't like it in black.",
+  "No, it doesn't suit me.",
+  "Thank you. I'll just take the skirt.",
+  "You can go to the till. Thank you, miss. Goodbye.",
+  "Thank you."
+ ],
+ "69": [
+  "Come on Jean, here we go! Off to the countryside! No more pollution, traffic or noise. Forest, nature and trees, here I come!",
+  "Yes Jérôme, but no more metro, and no more tram either. Is there a school in your village?",
+  "No, only in the next village, 6 km away.",
+  "But you're going to use your car every day to take your children to school."
+ ],
+ "70": [
+  "I like the smell of the forest.",
+  "Take the little path, it's quicker.",
+  "She loves strolling around the village.",
+  "On the farm, there are lots of animals.",
+  "I often go for walks in nature.",
+  "These flowers are very beautiful."
+ ],
+ "71": [
+  "I always cross at a pedestrian crossing.",
+  "There aren't enough cycle paths in this city.",
+  "Hey! Pavements aren't made for bikes!",
+  "I always drive slowly in town. There are lots of pedestrians.",
+  "I'm coming to your place on foot, as usual.",
+  "I can't get on the bus with my bike at rush hour."
+ ],
+ "72": [
+  "Look, children, during the trip we're going to cross the Atlantic Ocean.",
+  "We're going to leave from France and arrive in Mexico.",
+  "It's the first time we're going to another continent.",
+  "But Dad, is Mexico a continent? Where is it?",
+  "No, Cédric. It's a country on the American continent.",
+  "And the capital is Mexico City. This country borders the United States."
+ ],
+ "73": [
+  "Nature, sea.",
+  "Desert, border.",
+  "Lake, island.",
+  "Capital, ocean.",
+  "River (flowing to the sea), coast.",
+  "River, nature."
+ ],
+ "74": [
+  "My mother gave me a superb bouquet of roses for my birthday.",
+  "In the Netherlands, I saw extraordinary tulip fields.",
+  "It's nearly Christmas. We need to think about buying a Christmas tree.",
+  "I love resting under the big oak tree near my home.",
+  "The colours of the leaves in autumn are a magnificent sight.",
+  "Plant some mimosa? Why not?"
+ ],
+ "75": [
+  "We're lucky, the weather's lovely and there's not a cloud on the horizon.",
+  "It's true, do you remember last year, the rain, the thunderstorm and the wind, it was horrible.",
+  "Lots of musicians stopped playing at 7 p.m.",
+  "This year it's good, we can celebrate the start of summer properly.",
+  "Yes, and with an ideal temperature.",
+  "It's not too hot and not too cold."
+ ],
+ "76": [
+  "Cloud.",
+  "Wind.",
+  "Storm.",
+  "Rain.",
+  "Fog.",
+  "Snow."
+ ],
+ "77": [
+  "Ladies and gentlemen, here is today's weather forecast for France.",
+  "There are clouds in the east of the country, but the sun is shining in the south-west and the south.",
+  "In the north, the rain continues to fall, and in the north-east, temperatures will be low.",
+  "Be careful, the weather is going to change in the west of the country.",
+  "No worries in the centre, the weather is fine and temperatures are mild."
+ ],
+ "78": [
+  "So, Anaé, did you go to the seaside last weekend?",
+  "Yes, I spent the weekend in Sète, it was great!",
+  "It did me good!",
+  "Oh, you're lucky! So was the weather nice?",
+  "Yes, yes! We had bright sunshine, no clouds, we even went to the beach!",
+  "And in the evening it was mild, it was pleasant, we were able to eat outside!",
+  "And you, did you stay in Lyon?",
+  "Yes, and the weather was bad all weekend!",
+  "It rained all day on Saturday, and at night there was a thunderstorm!",
+  "Well, on Sunday it had stopped raining, but the sky was grey!",
+  "I didn't go out all weekend!",
+  "You did well to get away!"
+ ],
+ "79": [
+  "Hello, I'm from Quebec. It's my first week in France.",
+  "I'd like to know what the emergency phone numbers are, please.",
+  "Well, to call the police, you need to dial 17. And for the fire brigade, it's 18.",
+  "And for medical emergencies, if you have an accident, it's 15.",
+  "Thank you.",
+  "And where can I change some money?",
+  "Go to the Banque de France or a bureau de change.",
+  "But if you're staying in France for a long time, go to a bank with your passport to open an account."
+ ],
+ "80": [
+  "Come quickly, please. There's a fire in the building.",
+  "I've had a bike accident. I can't walk. Can you send an ambulance?",
+  "Hello. I'd like to know how long it takes to send a parcel to Paris, please.",
+  "Hello? There's someone in my garden. I'm scared. Can you come, please?",
+  "Hello. I'd like to come and collect my passport. Are you open this afternoon?"
+ ],
+ "81": [
+  "Hello sir, can I help you?",
+  "Yes, I'd like to send this parcel to Belgium. How much is it, please?",
+  "So, for Belgium, it's 12.15 euros.",
+  "It takes about three days, sir.",
+  "Hello madam, what is it about?",
+  "Hello officer, someone has stolen my bike.",
+  "All right. You're going to fill in a theft report, madam.",
+  "I'd like to withdraw some money, please.",
+  "Oh, I'm sorry, madam, but to withdraw money you have to use the cash machine.",
+  "Really? But I left my bank card at home."
+ ],
+ "82": [
+  "Raphaël, did you watch the rugby match on TV last night? It was a great match!",
+  "No, I was in the car. We were coming back from our weekend in the south. But I listened to it live on the radio. And you, Luc?",
+  "Me neither. You know I hate rugby. But all the newspapers are talking about the match this morning. Everyone knows the results."
+ ],
+ "83": [
+  "Do you listen to the radio in the morning?",
+  "This presenter has a nice voice.",
+  "Turn on the radio. I want to listen to the weather forecast.",
+  "What's your favourite radio programme?",
+  "I've chosen two interesting programmes in the radio schedule.",
+  "He bought himself a new radio."
+ ],
+ "84": [
+  "I don't often read the articles. I want to know the important news, and quickly.",
+  "Sometimes I don't read the articles. I only look at the photos.",
+  "There's no colour in my newspaper. It's a bit sad.",
+  "I've been reading it since I was very young. Clothes are my passion. Look at this dress, it's gorgeous.",
+  "This week, it's talking about Aurélie Tardy's new book. I'm going to buy it, it sounds fascinating.",
+  "I buy the newspaper every day. I usually read it in the morning before going to work."
+ ],
+ "85": [
+  "An incredible match! Les Bleus are world champions with the magnificent score of 7–1!",
+  "The famous Austrian artist is going on tour in France in July.",
+  "The employees are threatening to go on strike.",
+  "The car industry is doing better this year.",
+  "The new robot is ten times more powerful.",
+  "That's it, it's official. We know the new candidate for the next presidential election."
+ ],
+ "86": [
+  "Still, Martin, a year in Italy, that's going to be long.",
+  "Don't worry, Grandma. We'll stay in touch, by Skype, by phone.",
+  "With your phone plan, you can make calls within Europe.",
+  "And you can look at my photos on Facebook. You know how to use the internet now.",
+  "Yes, I know, my darling.",
+  "Take care of yourself, and send us a text when you arrive."
+ ],
+ "87": [
+  "Landline.",
+  "Telephone.",
+  "To communicate.",
+  "Mobile phone.",
+  "Tablet.",
+  "Computer."
+ ],
+ "88": [
+  "Hi Vanessa!",
+  "Oh, Émilie! How are you?",
+  "Good, thanks. But didn't you get my email?",
+  "Yes, I'm sorry. I didn't have time to reply. I've had a lot of work these last few days.",
+  "It doesn't matter. But I wanted to see you, it's been a long time.",
+  "Listen, are you free tomorrow evening?",
+  "I don't know yet. I have to check with Arthur whether he's OK to look after the children. I'll text you this evening to let you know.",
+  "By phone is better, isn't it?",
+  "OK, we'll call each other this evening.",
+  "I hope Arthur will be OK with it."
+ ]
+}

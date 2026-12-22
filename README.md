@@ -90,7 +90,7 @@ firebase deploy --only firestore:rules
 
 ## Écoute
 
-The **Écoute** tab plays the 88 CD tracks of *Vocabulaire essentiel du français A1/A2*, grouped by lesson. Each track opens with its announcement (« Leçon 3, page 23. Observez. »), which sets the lesson, page and label. The transcript scrolls with the audio and highlights each word as it is spoken. Tap a line to replay it. Turn the transcript off with **Sous-titres** (or `C`) to listen first and read afterwards. Keys: Space plays and pauses, ← and → move 5 seconds. The app saves which tracks you finished, your playback speed and the subtitle setting in this browser (`listen.v1`). After sign-in, finished tracks also sync to the account in `users/{uid}/listen/progress` (`done: { "<track>": 1 }`). Writes merge into that map, so two devices only ever add tracks. Speed and subtitles stay per device.
+The **Écoute** tab plays the 88 CD tracks of *Vocabulaire essentiel du français A1/A2*, grouped by lesson. Each track opens with its announcement (« Leçon 3, page 23. Observez. »), which sets the lesson, page and label. The transcript scrolls with the audio and highlights each word as it is spoken. Tap a line to replay it. Turn the transcript off with **Sous-titres** (or `C`) to listen first and read afterwards. Turn on **EN** (or `E`) to show an English translation under each line; it is off by default. Keys: Space plays and pauses, ← and → move 5 seconds. The app saves which tracks you finished, your playback speed and the subtitle and translation settings in this browser (`listen.v1`). After sign-in, finished tracks also sync to the account in `users/{uid}/listen/progress` (`done: { "<track>": 1 }`). Writes merge into that map, so two devices only ever add tracks. Speed, subtitles and translation stay per device.
 
 Audio and transcripts are in the Cloudflare R2 bucket `francais-a2-audio`, served from `https://audio-fr.beanroti.com` (`audio/NN.mp3`, `transcripts/NN.json`). The bucket's CORS rule allows `fr.beanroti.com` and `localhost:8765`. `js/listen-data.js` holds the lesson index.
 
@@ -102,3 +102,5 @@ To rebuild the transcripts, use the scripts in `tools/listen`. They need `mlx-wh
 4. `align.py` compares each transcript with the book's own transcriptions.
 
 `fixes.json` holds the corrections checked against the book.
+
+`en.json` holds the English translations, one per line of each track. `build.py` adds them to the transcripts and stops if the number of lines no longer matches. To change translations without a rebuild, run `python3 english.py <transcripts folder> <output folder>`, upload the result to R2 and raise `v` in `js/listen-data.js` (the transcripts are cached by version).

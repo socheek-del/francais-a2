@@ -3,7 +3,7 @@
 // Audio: <base>/audio/NN.mp3, transcripts: <base>/transcripts/NN.json (Cloudflare R2).
 const LISTEN = {
  "base": "https://audio-fr.beanroti.com",
- "v": "1",
+ "v": "2",
  "lessons": [
   {
    "id": 0,

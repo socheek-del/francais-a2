@@ -1,6 +1,6 @@
 // Écoute : the CD tracks of « Vocabulaire essentiel du français A1/A2 », grouped by lesson.
 // Audio and transcripts live in the Cloudflare R2 bucket behind LISTEN.base; the lesson index is in listen-data.js.
-// Listened tracks sync to the Google account through js/sync.js; speed and subtitles stay per device.
+// Listened tracks sync to the Google account through js/sync.js; speed, subtitles and the English translation stay per device.
 // Transcript layout follows Apple Podcasts / Brink (current line bright, others dim, tap a line to seek)
 // and ElevenReader (word highlight, "back to current" pill when the reader scrolls away).
 (function () {
@@ -9,7 +9,7 @@
     get() { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} } },
     set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)) } catch {} }
   };
-  const S = Object.assign({ subs: true, rate: 1, done: {}, last: null, open: {} }, store.get());
+  const S = Object.assign({ subs: true, en: false, rate: 1, done: {}, last: null, open: {} }, store.get());
   const save = () => store.set(S);
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -77,13 +77,16 @@
         </div>
         <div class="ls-opts">
           <div class="seg" role="group" aria-label="Vitesse">${RATES.map(r => `<button data-rate="${r}" aria-pressed="${r === S.rate}">${String(r).replace(".", ",")}×</button>`).join("")}</div>
-          <button class="ls-cc" id="lsCC" aria-pressed="${S.subs}" title="Sous-titres (C)">${ICON.cc}<span>Sous-titres</span></button>
+          <div class="ls-langs">
+            <button class="ls-cc" id="lsCC" aria-pressed="${S.subs}" title="Sous-titres (C)">${ICON.cc}<span>Sous-titres</span></button>
+            <button class="ls-cc" id="lsEN" aria-pressed="${S.en}" aria-label="Traduction en anglais" title="Traduction en anglais (E)">EN</button>
+          </div>
         </div>
       </section>
       <section class="ls-script" id="lsScript" aria-label="Transcription" aria-live="off"></section>
       <span class="ls-sr" id="lsCopied" role="status"></span>
       <button class="ls-follow" id="lsFollow" hidden>Revenir à la lecture</button>
-      <p class="hint">Espace : lecture / pause · ← → : 5 secondes · C : sous-titres · touche une ligne pour la réécouter. Transcription automatique, vérifiée avec le livre.</p>`;
+      <p class="hint">Espace : lecture / pause · ← → : 5 secondes · C : sous-titres · E : anglais · touche une ligne pour la réécouter. Transcription automatique, vérifiée avec le livre.</p>`;
     $("lsBack").onclick = () => { location.hash = "ecoute" };
     $("lsMain").querySelectorAll(".ls-chip").forEach(b => b.onclick = () => select(+b.dataset.n, true));
     $("lsPlay").onclick = toggle;
@@ -92,6 +95,7 @@
     $("lsPrev").onclick = () => step(-1);
     $("lsNext").onclick = () => step(1);
     $("lsCC").onclick = toggleSubs;
+    $("lsEN").onclick = toggleEn;
     $("lsMain").querySelectorAll("[data-rate]").forEach(b => b.onclick = () => setRate(+b.dataset.rate));
     const seek = $("lsSeek");
     seek.oninput = () => { if (audio.duration) audio.currentTime = seek.value / 100 * audio.duration };
@@ -123,6 +127,8 @@
   function renderScript(state) {
     const sc = $("lsScript");
     sc.classList.toggle("off", !S.subs);
+    sc.classList.toggle("en", S.en);
+    $("lsEN").disabled = !S.subs;
     if (!S.subs) {
       sc.innerHTML = `<div class="ls-empty"><b>Sous-titres masqués</b><span>Écoute d'abord sans lire, puis active les sous-titres pour vérifier.</span><button class="ghost" id="lsOn">Afficher les sous-titres</button></div>`;
       $("lsOn").onclick = toggleSubs; return;
@@ -131,7 +137,7 @@
     if (state === null || !cues.length) { sc.innerHTML = `<div class="ls-empty"><span>Chargement de la transcription…</span></div>`; return }
     sc.innerHTML = cues.map((c, i) => `
       <p class="ls-line${c.h ? " decl" : ""}" data-i="${i}"><button class="ls-ts" tabindex="-1" aria-label="Écouter à ${fmt(c.s)}">${fmt(c.s)}</button><span class="ls-tx">${
-        c.w && c.w.length ? c.w.map((w, j) => `<span class="w" data-j="${j}">${esc(w[2])}</span>`).join("") : esc(c.t)}</span><button class="ls-copy" aria-label="Copier la phrase" title="Copier">${ICON.copy}</button></p>`).join("");
+        c.w && c.w.length ? c.w.map((w, j) => `<span class="w" data-j="${j}">${esc(w[2])}</span>`).join("") : esc(c.t)}${c.en ? `<span class="ls-en" lang="en">${esc(c.en)}</span>` : ""}</span><button class="ls-copy" aria-label="Copier la phrase" title="Copier">${ICON.copy}</button></p>`).join("");
     sc.querySelectorAll(".ls-line").forEach(p => p.onclick = () => {
       const c = cues[+p.dataset.i]; audio.currentTime = c.s + 0.01; follow = true; $("lsFollow").hidden = true; audio.play().catch(() => {});
     });
@@ -209,6 +215,13 @@
   }
   function setRate(r) { S.rate = r; save(); audio.playbackRate = r; $("lsMain").querySelectorAll("[data-rate]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.rate === r))) }
   function toggleSubs() { S.subs = !S.subs; save(); $("lsCC").setAttribute("aria-pressed", String(S.subs)); active = -1; activeW = -1; follow = true; $("lsFollow").hidden = true; renderScript(cues.length ? undefined : null); if (S.subs && cur && !cues.length) loadCues(cur.track.n).then(c => { cues = c; renderScript() }).catch(() => renderScript("error")) }
+  function toggleEn() {
+    if (!S.subs) return;
+    S.en = !S.en; save();
+    $("lsEN").setAttribute("aria-pressed", String(S.en));
+    $("lsScript").classList.toggle("en", S.en);
+    if (follow && !audio.paused) scrollToActive(); // line heights changed
+  }
 
   function markDone() {
     if (!cur || S.done[cur.track.n]) return;
@@ -257,6 +270,7 @@
       else if (e.key === "ArrowLeft" && e.target.type !== "range") { e.preventDefault(); skip(-5) }
       else if (e.key === "ArrowRight" && e.target.type !== "range") { e.preventDefault(); skip(5) }
       else if (e.key === "c" || e.key === "C") toggleSubs();
+      else if (e.key === "e" || e.key === "E") toggleEn();
     });
   }
   // timeupdate fires ~4×/s; a rAF loop while playing keeps word highlighting tight.
