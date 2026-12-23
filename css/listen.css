@@ -15,9 +15,10 @@
 #lsBody { display: contents }
 
 .ls-player { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px }
-.ls-now { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap }
-.ls-now b { font-family: var(--font-display); font-size: 1.2rem }
-.ls-now span { color: var(--muted); font-size: 0.92rem }
+/* Fixed height: the follow button comes and goes here without moving the transcript. */
+.ls-now { display: flex; align-items: center; gap: 10px; min-height: 30px }
+.ls-now b { flex: none; font-family: var(--font-display); font-size: 1.2rem }
+.ls-now span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 0.92rem }
 .ls-scrub { display: grid; grid-template-columns: 3.2em minmax(0, 1fr) 3.2em; gap: 10px; align-items: center; font-variant-numeric: tabular-nums; font-size: 0.85rem; color: var(--muted) }
 .ls-scrub span:last-child { text-align: right }
 #lsSeek { width: 100%; accent-color: var(--accent); height: 22px; margin: 0 }
@@ -62,7 +63,7 @@
 .ls-line.on.decl .w.on { color: var(--accent) }
 .ls-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 34px 16px; color: var(--muted) }
 .ls-empty b { color: var(--fg); font-family: var(--font-display); font-size: 1.1rem }
-.ls-follow { position: sticky; bottom: 16px; align-self: center; margin-top: -58px; z-index: 4; border: 0; border-radius: 999px; padding: 8px 16px; background: var(--fg); color: var(--bg); font-weight: 700; font-size: 0.88rem; box-shadow: 0 6px 18px color-mix(in srgb, var(--fg) 25%, transparent) }
+.ls-follow { flex: none; margin-left: auto; border: 0; border-radius: 999px; padding: 5px 12px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 0.85rem; line-height: 20px; white-space: nowrap }
 .ls-follow[hidden] { display: none }
 
 /* Favourites */

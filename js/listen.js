@@ -113,7 +113,7 @@
     }
     body.innerHTML = `
       <section class="ls-player" aria-label="Lecteur">
-        <div class="ls-now"><b>Piste ${n}</b><span>${esc(track.label)}${track.page ? ` · page ${track.page}` : ""}</span></div>
+        <div class="ls-now"><b>Piste ${n}</b><span>${esc(track.label)}${track.page ? ` · page ${track.page}` : ""}</span><button class="ls-follow" id="lsFollow" hidden>Revenir à la lecture</button></div>
         <div class="ls-scrub">
           <span id="lsCur">0:00</span>
           <input type="range" id="lsSeek" min="0" max="100" step="0.1" value="0" aria-label="Position">
@@ -129,7 +129,6 @@
         <div class="ls-opts">${optsHtml()}</div>
       </section>
       <section class="ls-script" id="lsScript" aria-label="Transcription" aria-live="off"></section>
-      <button class="ls-follow" id="lsFollow" hidden>Revenir à la lecture</button>
       <p class="hint">Espace : lecture / pause · ← → : 5 secondes · C : sous-titres · E : anglais · touche une ligne pour la réécouter. Transcription automatique, vérifiée avec le livre.</p>`;
     $("lsPlay").onclick = toggle;
     $("lsBackS").onclick = () => skip(-5);
@@ -327,7 +326,7 @@
       sc.querySelectorAll(".ls-line.past").forEach(p => { if (+p.dataset.i >= i) p.classList.remove("past") });
       for (let k = 0; k < i; k++) sc.children[k] && sc.children[k].classList.add("past");
       active = i; activeW = -1;
-      if (i >= 0) { sc.children[i].classList.add("on"); if (follow) scrollToActive() }
+      if (i >= 0) { sc.children[i].classList.add("on"); if (follow) scrollToActive(); else showFollow() }
     }
     if (i >= 0) {
       const ws = cues[i].w || [];
@@ -356,8 +355,17 @@
   function pageScrolls() { const sc = $("lsScript"); return !!sc && getComputedStyle(sc).overflowY === "visible" }
   // Reader scrolled the transcript by hand while it plays: stop following, offer a way back.
   function userScrolled() {
-    if (autoScrolling || !follow || active < 0 || audio.paused || !$("lsFollow")) return;
-    follow = false; $("lsFollow").hidden = false;
+    if (autoScrolling || active < 0 || !$("lsFollow")) return;
+    if (follow) { if (audio.paused) return; follow = false }
+    showFollow();
+  }
+  // The way back is only useful while the current line is out of sight.
+  function showFollow() {
+    const sc = $("lsScript"), el = sc.children[active]; if (!el) return;
+    const r = el.getBoundingClientRect(), box = sc.getBoundingClientRect(), page = pageScrolls();
+    const top = page ? $("lsMain").querySelector(".ls-player").getBoundingClientRect().bottom : box.top;
+    const bottom = page ? window.innerHeight : box.bottom;
+    $("lsFollow").hidden = r.top >= top - 1 && r.bottom <= bottom + 1;
   }
 
   function toggle() { if (audio.paused) audio.play().catch(() => {}); else audio.pause() }
