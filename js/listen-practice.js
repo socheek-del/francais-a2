@@ -167,7 +167,7 @@ window.ListenPractice = (function () {
     function endHtml() {
       const s = score(run), missed = run.items.filter(x => x.blanks.some(b => b.res === "bad"));
       return `<div class="summary" role="status">
-        <span class="label">Piste ${n} · ${single ? "Mots isolés" : LEVELS[level].name}</span>
+        <span class="label">Piste ${ctx.no(n)} · ${single ? "Mots isolés" : LEVELS[level].name}</span>
         <span class="big">${s.pct} %</span>
         <span>${s.right} ${s.right > 1 ? "mots justes" : "mot juste"} sur ${s.total}${s.pct >= PASS ? ". Niveau réussi !" : `. Il faut ${PASS} % pour réussir le niveau.`}</span>
         ${missed.length ? `<div class="missed"><span class="label">À revoir</span>${missed.map(x => { let k = 0; return `<div lang="fr">${x.parts.map(p => p.word && p.hidden && x.blanks[k++].res === "bad" ? `<b>${esc(p.t)}</b>` : esc(p.t)).join("")}</div>` }).join("")}</div>` : ""}

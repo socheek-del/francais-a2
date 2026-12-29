@@ -1,0 +1,194 @@
+{
+ "second_pass": [
+  "p014_ch02_dial02",
+  "p026_ch07_dial02",
+  "p062_ch16_dial03",
+  "p064_ch16_dial04",
+  "p076_ch19_dial01",
+  "p086_ch21_dial01",
+  "p098_ch24_dial03",
+  "p140_ch33_dial02",
+  "p150_ch35_dial03",
+  "p154_ch36_dial04",
+  "p189_act_com04"
+ ],
+ "header": {
+  "p018_ch03_dial04": 4,
+  "p022_ch05_dial02": 0,
+  "p120_ch29_dial04": 0,
+  "p164_ch38_dial02": 2
+ },
+ "not_said": [
+  "Vocabulaire",
+  "PASSEPORTS",
+  "Thalasso"
+ ],
+ "words": {
+  "p064_ch16_dial05": [
+   [
+    "kiné[sithérapie]",
+    "kiné."
+   ]
+  ],
+  "p068_ch17_dial02": [
+   [
+    "soumettiez à un",
+    "soumettiez un"
+   ]
+  ],
+  "p082_ch20_dial02": [
+   [
+    "Est ce",
+    "Est-ce"
+   ]
+  ],
+  "p090_ch22_dial01": [
+   [
+    "Madame, Madame, impossible",
+    "Madame, madame, impossible"
+   ]
+  ],
+  "p110_ch27_dial01": [
+   [
+    "oublié ? Merci.",
+    "oublié ?"
+   ]
+  ],
+  "p118_ch29_dial02": [
+   [
+    "un cour,",
+    "un cœur,"
+   ],
+   [
+    "Ah, si, Si, si,",
+    "Ah si, si, si,"
+   ]
+  ],
+  "p140_ch33_dial05": [
+   [
+    "Salut ! c'est Lim.",
+    "Salut ! Selim."
+   ]
+  ],
+  "p172_ch39_dial04": [
+   [
+    "taca, taca...",
+    "« tu n'as qu'à, tu n'as qu'à » !"
+   ]
+  ],
+  "p044_ch12_dial01": [
+   [
+    "individuel et électrique",
+    "individuel et électrique."
+   ],
+   [
+    "47 m',",
+    "47 m²,"
+   ]
+  ],
+  "p008_ch01_dial01": [
+   [
+    "Ah oui, J'ai ce",
+    "Ah oui, j'ai ce"
+   ]
+  ],
+  "p014_ch02_dial02": [
+   [
+    "le plat du jour est sur l'ardoise, une",
+    "Le plat du jour est sur l'ardoise, une"
+   ]
+  ],
+  "p020_ch04_dial02": [
+   [
+    "28 m ? :",
+    "28 m² :"
+   ],
+   [
+    "30 m'.",
+    "30 m²."
+   ]
+  ],
+  "p030_ch08_dial02": [
+   [
+    "entré celui-ci",
+    "entre celui-ci"
+   ]
+  ],
+  "p052_ch13_dial03": [
+   [
+    "comme faisons-nous",
+    "comment faisons-nous"
+   ]
+  ],
+  "p058_ch15_dial01": [
+   [
+    "Non, Non ! Un",
+    "Non, non ! Un"
+   ]
+  ],
+  "p072_ch18_dial01": [
+   [
+    "h a tréma deux k i-n e-n.",
+    "H, A tréma, deux K, I, N, E, N."
+   ]
+  ],
+  "p078_ch19_dial03": [
+   [
+    "Mercredi, Ah non,",
+    "Mercredi ? Ah non,"
+   ]
+  ],
+  "p098_ch24_dial03": [
+   [
+    "s'il vous plaît ? Vous pouvez appeler votre responsable, s'il vous plaît.",
+    "s'il vous plaît ?"
+   ]
+  ],
+  "p086_ch21_dial02": [
+   [
+    "1,2, 3...",
+    "1, 2, 3..."
+   ],
+   [
+    "1,2, 3, 4,",
+    "1, 2, 3, 4,"
+   ]
+  ],
+  "p100_ch24_dial04": [
+   [
+    "Pfui... ... et",
+    "Pfui... Et"
+   ]
+  ],
+  "p130_ch31_dial05": [
+   [
+    "Grajina ?",
+    "Grazyna ?"
+   ]
+  ],
+  "p146_ch34_dial06": [
+   [
+    "Cher Gaspard, Un grand",
+    "cher Gaspard, un grand"
+   ]
+  ],
+  "p148_ch35_dial01": [
+   [
+    "Et Ça fait",
+    "Et ça fait"
+   ]
+  ],
+  "p150_ch35_dial03": [
+   [
+    "Non, Ça, c'est",
+    "Non, ça, c'est"
+   ]
+  ],
+  "p174_ch39_dial05": [
+   [
+    "Oui, C'est vrai",
+    "Oui, c'est vrai"
+   ]
+  ]
+ }
+}

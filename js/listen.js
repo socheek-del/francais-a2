@@ -1,9 +1,11 @@
-// Écoute : the CD tracks of « Vocabulaire essentiel du français A1/A2 », grouped by lesson.
-// Audio and transcripts live in the Cloudflare R2 bucket behind LISTEN.base; the lesson index is in listen-data.js.
+// Écoute : the audio tracks of the two course books in LISTEN.books, grouped by lesson.
+// Audio and transcripts live in the Cloudflare R2 bucket behind LISTEN.base and load on demand; the lesson index is in
+// listen-data.js and listen-communication.js. Track and lesson ids are unique across books; `no` is the number shown.
 // Listened tracks, practice scores and favourites sync to the Google account through js/sync.js; speed, level,
 // subtitles and the English translation stay per device. The fill-in exercise is in listen-practice.js.
 // Transcript layout follows Apple Podcasts / Brink (current line bright, others dim, tap a line to seek)
 // and ElevenReader (word highlight, "back to current" pill when the reader scrolls away).
+// The book switch above the lesson list follows Duolingo's course menu: one course listed at a time, its progress kept.
 // Favourites follow Speak's "Saved Lines": one searchable list, French over English, original audio on each line.
 (function () {
   const KEY = "listen.v1";
@@ -11,7 +13,7 @@
     get() { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch { return {} } },
     set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)) } catch {} }
   };
-  const S = Object.assign({ subs: true, en: false, rate: 1, level: 0, done: {}, best: {}, favs: {}, last: null, open: {} }, store.get());
+  const S = Object.assign({ subs: true, en: false, rate: 1, level: 0, done: {}, best: {}, favs: {}, last: null, open: {}, book: null }, store.get());
   const save = () => store.set(S);
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -22,7 +24,13 @@
 
   const lessons = LISTEN.lessons;
   const trackOf = n => { for (const l of lessons) for (const t of l.tracks) if (t.n === n) return { lesson: l, track: t }; return null };
-  const flat = lessons.flatMap(l => l.tracks.map(t => t.n));
+  const books = LISTEN.books;
+  const bookOf = l => books.find(b => b.id === l.book) || books[0];
+  const inBook = b => lessons.filter(l => bookOf(l) === b);
+  const no = x => x.no != null ? x.no : x.n != null ? x.n : x.id; // number shown for a track or a lesson
+  const lessonName = l => no(l) ? `${bookOf(l).unit} ${no(l)} · ` : "";
+  // Tracks of the same book, in order: previous and next never cross into the other book.
+  const siblings = n => { const ref = trackOf(n); return ref ? inBook(bookOf(ref.lesson)).flatMap(l => l.tracks.map(t => t.n)) : [] };
   const cache = {};
   async function loadCues(n) {
     if (cache[n]) return cache[n];
@@ -38,25 +46,36 @@
 
   function lessonDone(l) { return l.tracks.filter(t => S.done[t.n]).length }
 
-  function renderRail(selId) {
-    const units = [];
-    for (const l of lessons) {
+  // Lists one book. Opening a lesson shows its book; the switch only browses, so playback goes on.
+  function renderRail(selId, browse) {
+    const sel = lessons.find(l => l.id === selId);
+    if (sel && !browse) { S.book = bookOf(sel).id; save() }
+    const book = books.find(b => b.id === S.book) || books[0], units = [];
+    for (const l of inBook(book)) {
       let u = units[units.length - 1];
       if (!u || u.name !== l.unit) units.push(u = { name: l.unit, items: [] });
       u.items.push(l);
     }
     const nf = favList().length;
     $("lsRail").innerHTML = `<div class="ls-favnav"><button class="topic" id="lsFavNav" aria-current="${selId === "favs"}">
-      <span class="num">${ICON.star}</span><span class="name">Phrases favorites</span><span class="score">${nf}</span></button></div>` + units.map(u => `
+      <span class="num">${ICON.star}</span><span class="name">Phrases favorites</span><span class="score">${nf}</span></button></div>
+      <div class="ls-books" role="group" aria-label="Livre">${books.map(b => {
+        const all = inBook(b), d = all.reduce((k, l) => k + lessonDone(l), 0), n = all.reduce((k, l) => k + l.tracks.length, 0);
+        return `<button data-book="${b.id}" aria-pressed="${b === book}" title="${esc(b.title)}"><b>${esc(b.name)}</b><span>${b.level} · ${d}/${n}</span></button>`;
+      }).join("")}</div>` + units.map(u => `
       <div class="grp"><div class="grp-head static"><span class="grp-name">${esc(u.name)}</span></div>
       <div class="grp-body">${u.items.map(l => {
         const d = lessonDone(l), n = l.tracks.length;
         return `<button class="topic" data-l="${l.id}" aria-current="${l.id === selId}">
-          <span class="num">${l.id === 0 ? "—" : l.id}</span><span class="name">${esc(l.title)}</span>
+          <span class="num">${no(l) || "—"}</span><span class="name">${esc(l.title)}</span>
           <span class="score">${d}/${n}</span>
           <span class="meter"><span style="width:${n ? d / n * 100 : 0}%"></span></span></button>`;
       }).join("")}</div></div>`).join("");
     $("lsFavNav").onclick = () => { location.hash = "ecoute-favoris" };
+    $("lsRail").querySelectorAll("[data-book]").forEach(b => b.onclick = () => {
+      S.book = b.dataset.book; save(); renderRail(selId, true);
+      $("lsRail").querySelector(`[data-book="${S.book}"]`).focus({ preventScroll: true });
+    });
     $("lsRail").querySelectorAll("[data-l]").forEach(b => b.onclick = () => { location.hash = "ecoute-" + b.dataset.l });
   }
 
@@ -85,10 +104,10 @@
     const t = l.tracks.find(x => x.n === trackN) || l.tracks.find(x => !S.done[x.n]) || l.tracks[0];
     $("lsMain").innerHTML = `
       <button class="back" id="lsBack">← Leçons</button>
-      <div class="chap-head"><span class="label">${l.id ? "Leçon " + l.id + " · " : ""}${esc(l.unit)}</span><h2>${esc(l.title)}</h2></div>
+      <div class="chap-head"><span class="label">${lessonName(l)}${esc(l.unit)}</span><h2>${esc(l.title)}</h2></div>
       <div class="ls-tracks" role="tablist" aria-label="Pistes">${l.tracks.map(x => `
         <button class="ls-chip" role="tab" data-n="${x.n}" aria-selected="${x.n === t.n}">
-          <span class="ls-chip-n">Piste ${x.n}</span><span class="ls-chip-t">${esc(x.label)}</span><span class="ls-marks">${chipMarks(x.n)}</span></button>`).join("")}
+          <span class="ls-chip-n">Piste ${no(x)}</span><span class="ls-chip-t">${esc(x.label)}</span><span class="ls-marks">${chipMarks(x.n)}</span></button>`).join("")}
       </div>
       <div class="viewtabs ls-mode" role="group" aria-label="Activité">
         <button data-mode="listen">Écouter</button><button data-mode="practice">S'exercer</button>
@@ -113,7 +132,7 @@
     }
     body.innerHTML = `
       <section class="ls-player" aria-label="Lecteur">
-        <div class="ls-now"><b>Piste ${n}</b><span>${esc(track.label)}${track.page ? ` · page ${track.page}` : ""}</span><button class="ls-follow" id="lsFollow" hidden>Revenir à la lecture</button></div>
+        <div class="ls-now"><b>Piste ${no(track)}</b><span>${esc(track.label)}${track.page ? ` · page ${track.page}` : ""}</span><button class="ls-follow" id="lsFollow" hidden>Revenir à la lecture</button></div>
         <div class="ls-scrub">
           <span id="lsCur">0:00</span>
           <input type="range" id="lsSeek" min="0" max="100" step="0.1" value="0" aria-label="Position">
@@ -135,7 +154,7 @@
     $("lsFwd").onclick = () => skip(5);
     $("lsPrev").onclick = () => step(-1);
     $("lsNext").onclick = () => step(1);
-    const i = flat.indexOf(n);
+    const flat = siblings(n), i = flat.indexOf(n);
     $("lsPrev").disabled = i <= 0; $("lsNext").disabled = i >= flat.length - 1;
     wireOpts(body);
     const seek = $("lsSeek");
@@ -259,7 +278,7 @@
   function drawFavs() {
     const all = favList(), terms = fold(query).split(/\s+/).filter(Boolean);
     const hits = all.filter(f => {
-      const { lesson } = trackOf(f.n), text = fold([f.t, f.en, lesson.title, lesson.unit, "piste " + f.n].join(" "));
+      const { lesson, track } = trackOf(f.n), text = fold([f.t, f.en, lesson.title, lesson.unit, bookOf(lesson).title, track.label, "piste " + no(track)].join(" "));
       return terms.every(t => text.includes(t));
     });
     const box = $("lsFavs");
@@ -269,11 +288,11 @@
       return;
     }
     box.innerHTML = hits.map(f => {
-      const { lesson } = trackOf(f.n), c = cache[f.n] && cache[f.n][f.i];
+      const { lesson, track } = trackOf(f.n), c = cache[f.n] && cache[f.n][f.i];
       return `<div class="ls-fav" data-key="${f.key}">
         <button class="ls-fplay" data-seg="${f.key}" aria-label="Écouter la phrase">${ICON.play}</button>
         <div class="ls-tx"><p lang="fr">${c && c.w ? c.w.map(w => `<span class="w">${esc(w[2])}</span>`).join("") : esc(f.t)}</p>${f.en ? `<span class="ls-en" lang="en">${esc(f.en)}</span>` : ""}
-          <a class="ls-from" href="#ecoute-${lesson.id}-${f.n}">${lesson.id ? `Leçon ${lesson.id} · ` : ""}${esc(lesson.title)} · Piste ${f.n}</a></div>
+          <a class="ls-from" href="#ecoute-${lesson.id}-${f.n}">${esc(bookOf(lesson).name)} · ${lessonName(lesson)}${esc(lesson.title)} · Piste ${no(track)}</a></div>
         ${starHtml(f.n, f.i)}</div>`;
     }).join("");
     wireStars(box);
@@ -370,7 +389,7 @@
 
   function toggle() { if (audio.paused) audio.play().catch(() => {}); else audio.pause() }
   function skip(d) { audio.currentTime = Math.max(0, Math.min((audio.duration || 0), audio.currentTime + d)) }
-  function step(d) { const i = flat.indexOf(cur.track.n) + d; if (i < 0 || i >= flat.length) return; go(flat[i], true) }
+  function step(d) { const flat = siblings(cur.track.n), i = flat.indexOf(cur.track.n) + d; if (i < 0 || i >= flat.length) return; go(flat[i], true) }
   function go(n, autoplay) {
     const ref = trackOf(n);
     if (ref.lesson !== cur.lesson) { stop(); history.replaceState(null, "", `#ecoute-${ref.lesson.id}-${n}`); renderRail(ref.lesson.id); renderLesson(ref.lesson, n); if (autoplay) audio.play().catch(() => {}) }
@@ -400,8 +419,7 @@
   function showDone() {
     if (!root || root.hidden) return;
     $("lsMain").querySelectorAll(".ls-chip[data-n]").forEach(chip => { chip.querySelector(".ls-marks").innerHTML = chipMarks(+chip.dataset.n) });
-    const sel = $("lsRail").querySelector('[data-l][aria-current="true"]');
-    renderRail(view === "favs" ? "favs" : sel ? +sel.dataset.l : null);
+    renderRail(view === "favs" ? "favs" : cur && view === "track" ? cur.lesson.id : null, true);
   }
 
   const ICON = {
@@ -427,7 +445,8 @@
       playSeg: (n, i, list) => playSeg(n, i, bounds(list, i)),
       toggleSeg: (n, i, list) => toggleSeg(n, i, bounds(list, i)),
       mouse: () => matchMedia("(hover: hover) and (pointer: fine)").matches,
-      hasNext: n => flat.indexOf(n) < flat.length - 1,
+      no: n => no(trackOf(n).track),
+      hasNext: n => siblings(n).pop() !== n,
       nextTrack: () => step(1)
     });
     audio.addEventListener("timeupdate", sync);

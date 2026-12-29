@@ -103,7 +103,7 @@ firebase deploy --only firestore:rules
 
 ## Écoute
 
-The **Écoute** tab plays the 88 CD tracks of *Vocabulaire essentiel du français A1/A2*, grouped by lesson. Each track opens with its announcement (« Leçon 3, page 23. Observez. »), which sets the lesson, page and label. The transcript scrolls with the audio and highlights each word as it is spoken. Tap a line to replay it. Turn the transcript off with **Sous-titres** (or `C`) to listen first and read afterwards. Turn on **EN** (or `E`) to show an English translation under each line; it is off by default. Keys: Space plays and pauses, ← and → move 5 seconds. A track counts as finished when playback reaches 90 % of its length. A sentence played alone, in the exercise or the favourites, never marks its track as finished.
+The **Écoute** tab plays the audio of two books, grouped by lesson: the 88 CD tracks of *Vocabulaire essentiel du français A1/A2* and the 152 dialogues of *Communication progressive du français, niveau intermédiaire* (A2–B1). The switch above the lesson list changes book; favourites cover both. In the first book, each track opens with its announcement (« Leçon 3, page 23. Observez. »), which sets the lesson, page and label. The transcript scrolls with the audio and highlights each word as it is spoken. Tap a line to replay it. Turn the transcript off with **Sous-titres** (or `C`) to listen first and read afterwards. Turn on **EN** (or `E`) to show an English translation under each line; it is off by default. Keys: Space plays and pauses, ← and → move 5 seconds. A track counts as finished when playback reaches 90 % of its length. A sentence played alone, in the exercise or the favourites, never marks its track as finished.
 
 **S'exercer** hides random words in each sentence and asks you to type them. Facile hides 20 % of the words, Moyen 40 %, Difficile 60 % and Natif 100 %, with at least one word per sentence. A single word, with or without its article (« Le collège »), is always hidden completely, so tracks made only of single words have no level. Item letters and numbers (« A. », « 3. ») stay visible and are never checked. Case, apostrophes and hyphens don't count; a missing accent is accepted and pointed out. Each track keeps its best score per level, shown as four bars on the track; a level is mastered from 80 %. An unfinished exercise is lost on reload.
 
@@ -116,9 +116,9 @@ The app saves finished tracks, scores, favourites, speed, level and display sett
 
 Favourites point to a line number, so a transcript rebuild that adds or removes lines shifts them. Speed, level, subtitles and translation stay per device.
 
-Audio and transcripts are in the Cloudflare R2 bucket `francais-a2-audio`, served from `https://audio-fr.beanroti.com` (`audio/NN.mp3`, `transcripts/NN.json`). The bucket's CORS rule allows `fr.beanroti.com` and `localhost:8765`. `js/listen-data.js` holds the lesson index.
+Audio and transcripts are in the Cloudflare R2 bucket `francais-a2-audio`, served from `https://audio-fr.beanroti.com` (`audio/NN.mp3`, `transcripts/NN.json`), and the app fetches a track only when it is opened. No audio or transcript is in this repository. The bucket's CORS rule allows `fr.beanroti.com` and `localhost:8765`. `js/listen-data.js` and `js/listen-communication.js` hold the lesson index. Track and lesson ids are shared by progress, favourites and links, so they are unique across books: the second book uses tracks 101–252 and lessons 101–143, and shows its own numbers (`no`).
 
-To rebuild the transcripts, use the scripts in `tools/listen`. They need `mlx-whisper`, `pypdf` and `ffmpeg`, and the `LISTEN_SRC` variable must point to the folder of `NN Piste NN.mp3` files.
+To rebuild the transcripts of the first book, use the scripts in `tools/listen`. They need `mlx-whisper`, `pypdf` and `ffmpeg`, and the `LISTEN_SRC` variable must point to the folder of `NN Piste NN.mp3` files.
 
 1. `transcribe.py` transcribes every track with Whisper large-v3-turbo and word timestamps.
 2. `clip.py` transcribes again, from the end of the announcement, the tracks where Whisper skipped the first 30 seconds.
@@ -126,5 +126,12 @@ To rebuild the transcripts, use the scripts in `tools/listen`. They need `mlx-wh
 4. `align.py` compares each transcript with the book's own transcriptions.
 
 `fixes.json` holds the corrections checked against the book.
+
+The second book has its own scripts in `tools/listen/communication`, with `LISTEN_SRC` pointing to the folder of `pNNN_chNN_dialNN.mp3` files:
+
+1. `transcribe.py` transcribes every track; `--second` redoes the ones where Whisper skipped a passage.
+2. `ocr.swift` reads the scanned book on macOS: `swift ocr.swift BOOK.pdf ocr` (create `ocr/` first).
+3. `build.py` takes the words from the book and the times from the voice, applies `fixes.json`, adds `en.json` and writes `out/` and `js/listen-communication.js`. `--report` lists every place where book and voice differ.
+4. `upload.sh` sends `out/` to R2.
 
 `en.json` holds the English translations, one per line of each track. `build.py` adds them to the transcripts and stops if the number of lines no longer matches. To change translations without a rebuild, run `python3 english.py <transcripts folder> <output folder>`, upload the result to R2 and raise `v` in `js/listen-data.js` (the transcripts are cached by version).
